@@ -1,0 +1,64 @@
+services:
+  # Database Service
+  postgres:
+    image: postgres:16-alpine
+    container_name: lifelink-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-lifelink_db}
+      POSTGRES_USER: ${POSTGRES_USER:-lifelink_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lifelink_pass}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-lifelink_user} -d ${POSTGRES_DB:-lifelink_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - lifelink-net
+
+  # Backend REST API Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: lifelink-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-lifelink_db}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-lifelink_user}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-lifelink_pass}
+      APP_JWT_SECRET: ${JWT_SECRET:-404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    networks:
+      - lifelink-net
+
+  # Frontend Nginx & React SPA
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: lifelink-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    networks:
+      - lifelink-net
+
+volumes:
+  pgdata:
+    driver: local
+
+networks:
+  lifelink-net:
+    driver: bridge
