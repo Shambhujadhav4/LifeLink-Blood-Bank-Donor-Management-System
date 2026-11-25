@@ -82,6 +82,7 @@ public class SecurityConfig {
                         // Public Endpoints
                         .requestMatchers(
                                 "/api/v1/health",
+                                "/actuator/**",
                                 "/api/v1/auth/**",
                                 "/v3/api-docs/**",
                                 "/swagger-ui/**",
