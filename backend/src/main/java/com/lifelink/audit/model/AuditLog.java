@@ -3,6 +3,8 @@ package com.lifelink.audit.model;
 import com.lifelink.common.model.BaseEntity;
 import com.lifelink.user.model.User;
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.util.UUID;
 
@@ -23,10 +25,12 @@ public class AuditLog extends BaseEntity {
     @Column(name = "entity_id")
     private UUID entityId;
 
-    @Column(name = "old_value", columnDefinition = "text")
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "old_value", columnDefinition = "jsonb")
     private String oldValue;
 
-    @Column(name = "new_value", columnDefinition = "text")
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "new_value", columnDefinition = "jsonb")
     private String newValue;
 
     @Column(name = "ip_address", length = 45)

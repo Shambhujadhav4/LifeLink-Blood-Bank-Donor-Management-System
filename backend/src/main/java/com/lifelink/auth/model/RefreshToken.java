@@ -1,14 +1,19 @@
 package com.lifelink.auth.model;
 
-import com.lifelink.common.model.BaseEntity;
 import com.lifelink.user.model.User;
 import jakarta.persistence.*;
 
 import java.time.Instant;
+import java.util.UUID;
 
 @Entity
 @Table(name = "auth_refresh_token")
-public class RefreshToken extends BaseEntity {
+public class RefreshToken {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "id", updatable = false, nullable = false)
+    private UUID id;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
@@ -42,6 +47,14 @@ public class RefreshToken extends BaseEntity {
         this.deviceInfo = deviceInfo;
         this.revoked = false;
         this.issuedAt = Instant.now();
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
     }
 
     public User getUser() {

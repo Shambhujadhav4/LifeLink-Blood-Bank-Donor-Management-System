@@ -1,8 +1,8 @@
 spring:
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:lifelink_db}
-    username: ${DB_USER:lifelink_user}
-    password: ${DB_PASSWORD:lifelink_pass}
+    username: postgres
+    password: Postgres@bhi
     driver-class-name: org.postgresql.Driver
     hikari:
       pool-name: LifeLinkHikariPool
