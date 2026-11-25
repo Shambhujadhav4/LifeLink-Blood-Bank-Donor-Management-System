@@ -140,6 +140,13 @@ export const LoginPage = () => {
           </Link>
         </div>
 
+        {/* Back to Home Link */}
+        <div style={{ marginTop: '1.25rem', textAlign: 'center', fontSize: '0.85rem' }}>
+          <Link to="/" style={{ color: 'var(--text-muted)', textDecoration: 'none', fontWeight: 600 }}>
+            &larr; Back to Home Page
+          </Link>
+        </div>
+
       </div>
     </div>
   );

@@ -10,7 +10,7 @@ export const LandingPage = () => {
   useEffect(() => {
     const fetchPublicInventory = async () => {
       try {
-        const { data } = await api.get('/hospitals/inventory/summary');
+        const { data } = await api.get('/inventory/public-summary');
         if (data.success) {
           setStockSummary(data.data);
         }

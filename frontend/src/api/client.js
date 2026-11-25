@@ -61,7 +61,10 @@ api.interceptors.response.use(
       const refreshToken = localStorage.getItem('refreshToken');
       if (!refreshToken) {
         localStorage.clear();
-        window.location.href = '/login';
+        const path = window.location.pathname;
+        if (path !== '/' && path !== '/login' && !path.startsWith('/register')) {
+          window.location.href = '/login';
+        }
         return Promise.reject(error);
       }
 
@@ -81,7 +84,10 @@ api.interceptors.response.use(
       } catch (refreshErr) {
         processQueue(refreshErr, null);
         localStorage.clear();
-        window.location.href = '/login';
+        const path = window.location.pathname;
+        if (path !== '/' && path !== '/login' && !path.startsWith('/register')) {
+          window.location.href = '/login';
+        }
         return Promise.reject(refreshErr);
       } finally {
         isRefreshing = false;
