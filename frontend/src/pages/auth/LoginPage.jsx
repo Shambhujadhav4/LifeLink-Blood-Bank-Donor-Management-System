@@ -24,7 +24,13 @@ export const LoginPage = () => {
       else if (user.role === 'HOSPITAL') navigate('/hospital/dashboard');
       else navigate('/');
     } catch (err) {
-      setError(err.response?.data?.message || err.message || 'Invalid email or password');
+      if (!err.response) {
+        setError('Cannot connect to backend server. Please verify your network or check if the backend is running.');
+      } else if (err.response.status === 500 && !err.response.data?.message) {
+        setError('Backend server is unreachable or offline (Port 8080 connection refused). Please start the backend service.');
+      } else {
+        setError(err.response?.data?.message || err.message || 'Invalid email or password');
+      }
     } finally {
       setLoading(false);
     }
