@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-let rawBaseURL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
+let rawBaseURL = (import.meta.env.VITE_API_BASE_URL || '/api/v1').trim();
+rawBaseURL = rawBaseURL.replace(/[\r\n\t\s]+/g, '');
 if (rawBaseURL.endsWith('/')) {
   rawBaseURL = rawBaseURL.slice(0, -1);
 }
