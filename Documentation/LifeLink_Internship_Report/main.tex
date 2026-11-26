@@ -1,0 +1,3435 @@
+% =========================================================
+% INTERNSHIP REPORT
+% FUEL
+% =========================================================
+
+\documentclass[12pt,a4paper]{report}
+
+% =========================================================
+% PAGE SETUP
+% =========================================================
+
+\usepackage[
+    top=1.0in,
+    bottom=1.0in,
+    left=1.0in,
+    right=1.0in
+]{geometry}
+
+% =========================================================
+% FONT - TIMES STYLE
+% Compatible with pdfLaTeX
+% =========================================================
+
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+
+% =========================================================
+% MATHEMATICS
+% =========================================================
+
+\usepackage{amsmath}
+
+% =========================================================
+% GRAPHICS AND TABLES
+% =========================================================
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% =========================================================
+% COLORS
+% =========================================================
+
+\usepackage{xcolor}
+
+% =========================================================
+% TEXT FORMATTING
+% =========================================================
+
+\usepackage{setspace}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{indentfirst}
+
+% =========================================================
+% HEADER AND FOOTER
+% =========================================================
+
+\usepackage{fancyhdr}
+
+% =========================================================
+% HYPERLINKS
+% =========================================================
+
+\usepackage[
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black
+]{hyperref}
+
+% =========================================================
+% ADDITIONAL PACKAGES
+% =========================================================
+
+\usepackage{tocloft}
+\usepackage{lastpage}
+\usepackage{tikz}
+
+% =========================================================
+% PAGE BORDER - BODY AREA ONLY
+% =========================================================
+
+\AddToHook{shipout/background}{%
+    \begin{tikzpicture}[remember picture,overlay]
+        \draw[
+            line width=0.8pt
+        ]
+        ([xshift=0.45in,yshift=-0.75in]current page.north west)
+        rectangle
+        ([xshift=-0.45in,yshift=0.45in]current page.south east);
+    \end{tikzpicture}%
+}
+
+% =========================================================
+% GENERAL DOCUMENT SETTINGS
+% =========================================================
+
+\setstretch{1.5}
+
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+
+\justifying
+
+% =========================================================
+% LIST SETTINGS
+% =========================================================
+
+\setlist[itemize]{
+    leftmargin=0.35in,
+    itemsep=4pt,
+    topsep=4pt
+}
+
+\setlist[enumerate]{
+    leftmargin=0.35in,
+    itemsep=4pt,
+    topsep=4pt
+}
+
+% =========================================================
+% CHAPTER FORMAT
+% =========================================================
+
+\titleformat{\chapter}
+    {\normalfont\bfseries\centering}
+    {CHAPTER \thechapter}
+    {12pt}
+    {\MakeUppercase}
+
+\titlespacing*{\chapter}
+    {0pt}
+    {0pt}
+    {24pt}
+
+% =========================================================
+% SECTION FORMAT
+% =========================================================
+
+\titleformat{\section}
+    {\normalfont\bfseries\fontsize{14}{17}\selectfont}
+    {\thesection}
+    {10pt}
+    {}
+
+\titlespacing*{\section}
+    {0pt}
+    {18pt}
+    {8pt}
+
+% =========================================================
+% SUBSECTION FORMAT
+% =========================================================
+
+\titleformat{\subsection}
+    {\normalfont\bfseries\fontsize{13}{16}\selectfont}
+    {\thesubsection}
+    {10pt}
+    {}
+
+\titlespacing*{\subsection}
+    {0pt}
+    {14pt}
+    {6pt}
+
+% =========================================================
+% SUBSUBSECTION FORMAT
+% =========================================================
+
+\titleformat{\subsubsection}
+    {\normalfont\bfseries\fontsize{12}{15}\selectfont}
+    {\thesubsubsection}
+    {10pt}
+    {}
+
+\titlespacing*{\subsubsection}
+    {0pt}
+    {12pt}
+    {5pt}
+
+% =========================================================
+% FIGURE AND TABLE CAPTIONS
+% =========================================================
+
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    justification=centering
+}
+
+% =========================================================
+% HEADER / FOOTER
+% =========================================================
+
+\setlength{\headheight}{15pt}
+
+\pagestyle{fancy}
+
+\fancyhf{}
+
+\fancyhead[L]{Internship Report}
+\fancyhead[R]{FUEL}
+
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% =========================================================
+% FRONT MATTER PAGE STYLE
+% =========================================================
+
+\fancypagestyle{frontmatter}{
+    \fancyhf{}
+    \fancyfoot[C]{\roman{page}}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+% =========================================================
+% MAIN MATTER PAGE STYLE
+% =========================================================
+
+\fancypagestyle{mainmatter}{
+    \fancyhf{}
+    \fancyhead[L]{Internship Report}
+    \fancyhead[R]{FUEL}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+% =========================================================
+% COVER PAGE
+% =========================================================
+
+\begin{document}
+
+\begin{titlepage}
+
+\thispagestyle{empty}
+
+\begin{spacing}{1.0}
+
+\begin{center}
+
+\vspace*{0.35in}
+
+{\Large\bfseries
+INTERNSHIP REPORT
+}
+
+\vspace{0.15in}
+
+{\large
+\textit{On}
+}
+
+\vspace{0.15in}
+
+{\Large\bfseries
+Full Stack Java, Salesforce Developer and \\[0.08in]
+AWS Cloud Training Programme
+}
+
+\vspace{0.40in}
+
+{\large
+\textit{Submitted by}
+}
+
+\vspace{0.08in}
+
+{\large\bfseries
+Jadhav Shambhuraje Pramod
+}
+
+\vspace{0.08in}
+
+{\large
+B.Tech Artificial Intelligence \& Data Science
+}
+
+\vspace{0.25in}
+
+{\large
+\textit{In partial fulfillment of the requirements for the degree of}
+}
+
+\vspace{0.15in}
+
+{\Large\bfseries
+Bachelor of Technology
+}
+
+\vspace{0.06in}
+
+{\large
+\textit{in}
+}
+
+\vspace{0.10in}
+
+{\Large\bfseries
+ARTIFICIAL INTELLIGENCE \& DATA SCIENCE
+}
+
+\vspace{0.25in}
+
+{\large
+\textit{Under the guidance of}
+}
+
+\vspace{0.10in}
+
+{\large\bfseries
+Mrs. Hema Jadhav
+}
+
+\vspace{0.08in}
+
+{\large
+\textit{Faculty Guide}
+}
+
+\vspace{0.10in}
+
+{\large\bfseries
+Mr. Kiran Nikam
+}
+
+\vspace{0.08in}
+
+{\large
+\textit{Industry Guide}
+}
+
+\vspace{0.12in}
+
+\IfFileExists{logo.jpg}{
+    \includegraphics[
+        width=0.85in
+    ]{logo.jpg}
+}{}
+
+\vspace{0.16in}
+
+{\large
+VIDYA PRATISHTHAN'S
+}
+
+\vspace{0.08in}
+
+{\large\bfseries
+KAMALNAYAN BAJAJ INSTITUTE OF ENGINEERING\\[0.08in]
+AND TECHNOLOGY, BARAMATI
+}
+
+\vspace{0.20in}
+
+{\large\bfseries
+DEPARTMENT OF ARTIFICIAL INTELLIGENCE \& DATA SCIENCE
+}
+
+{\large\bfseries
+2026 - 2027
+}
+
+\end{center}
+
+\end{spacing}
+
+\end{titlepage}
+
+% =========================================================
+% FRONT MATTER
+% =========================================================
+
+\pagestyle{frontmatter}
+\pagenumbering{roman}
+
+% =========================================================
+% CERTIFICATE
+% =========================================================
+
+\chapter*{\fontsize{18}{22}\selectfont\bfseries Certificate}
+\addcontentsline{toc}{chapter}{Certificate}
+
+\begin{spacing}{1.5}
+
+This is to certify that \textbf{JADHAV SHAMBHURAJE PRAMOD}, Roll No.\textbf{23107044}, PRN: \textbf{EN23107044}, a student of Bachelor of Technology in Artificial Intelligence and Data Science at Vidya Pratishthan's Kamalnayan Bajaj Institute of Engineering and Technology, Baramati, has successfully completed his internship training program conducted by \textbf{Friends Union for Energising Lives (FUEL)} during the period from \textbf{8 JUNE 2026 to 20 OCT 2026}.
+
+\noindent
+The internship was centered around Full Stack Java Development, Salesforce Development, and AWS Cloud Computing. This involved learning Java, OOP, JDBC, PostgreSQL, Spring Boot, REST API, React.js, and Spring Security, which were then implemented practically via the LifeLink project. The Salesforce course included CRM basics, UI development, Apex, SOQL, and process automation. The AWS course included cloud computing basics, Linux, networking, security, database services, automation, and monitoring.
+
+\noindent
+The work presented in this report was carried out during the in-house internship training period under the guidance and supervision of the concerned industry trainers and institute guides.
+
+\end{spacing}
+
+\vspace{0.7in}
+
+\noindent
+\begin{tabularx}{\textwidth}{
+    >{\centering\arraybackslash}X
+    >{\centering\arraybackslash}X
+}
+\IfFileExists{signature.png}{\includegraphics[width=4.0cm,height=1.0cm,keepaspectratio]{signature.png}}{}
+&
+\\[-0.05in]
+{\fontsize{12}{14}\selectfont\textbf{Mr. Kiran Nikam}}
+&
+{\fontsize{12}{14}\selectfont\textbf{Mrs. Hema Jadhav}}
+\\[-0.05in]
+{\fontsize{12}{14}\selectfont\textit{Industry Guide}}
+&
+{\fontsize{12}{14}\selectfont\textit{Faculty Guide}}
+\end{tabularx}
+
+\vspace{0.8in}
+
+\begin{center}
+    {\fontsize{12}{14}\selectfont\textbf{External Examiner}}
+\end{center}
+
+\vspace{0.8in}
+
+\noindent
+\begin{tabularx}{\textwidth}{
+    >{\centering\arraybackslash}X
+    >{\centering\arraybackslash}X
+    >{\centering\arraybackslash}X
+}
+{\fontsize{12}{14}\selectfont\textbf{Dr. Yogita Sinkar}}
+&
+{\fontsize{12}{14}\selectfont\textbf{Dr. C. S. Kulkarni}}
+&
+{\fontsize{12}{14}\selectfont\textbf{Dr. S. B. Lande}}
+\\[-0.05in]
+{\fontsize{12}{14}\selectfont\textit{Internship Coordinator}}
+&
+{\fontsize{12}{14}\selectfont\textit{Head of Department}}
+&
+{\fontsize{12}{14}\selectfont\textit{Principal}}
+\end{tabularx}
+
+\vspace{0.8in}
+\noindent
+\textbf{Date:}
+
+\clearpage
+
+% =========================================================
+% ACKNOWLEDGEMENT
+% =========================================================
+
+\chapter*{\fontsize{18}{22}\selectfont\bfseries Acknowledgement}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+
+I express my sincere gratitude to \textbf{FUEL} for providing the opportunity to undertake industry-oriented training in Java Full Stack Development, Salesforce Development and AWS Cloud Computing. The instructor-led sessions and practical assignments helped me understand how technical concepts are applied in software development.
+
+I thank the industry trainers, particularly \textbf{Mr. Kiran Nikam}, for their guidance during the training. The practical demonstrations of application architecture, database integration and cloud deployment workflows were valuable in understanding end-to-end full stack development.
+
+I am grateful to my faculty guide, \textbf{Mrs. Hema Jadhav}, for academic guidance and continuous support. I also thank \textbf{Dr. Yogita Sinkar}, Internship Coordinator, \textbf{Dr. C. S. Kulkarni}, Head of the Department, and \textbf{Dr. S. B. Lande}, Principal, for facilitating the programme.
+
+Finally, I thank the Department of Artificial Intelligence \& Data Science, VPKBIET, Baramati, for the learning environment and computational resources that supported my individual project, \textbf{LifeLink}.
+
+\vspace{0.45in}
+
+\begin{flushright}
+\textbf{Mr. Jadhav Shambhuraje Pramod}
+\end{flushright}
+
+\clearpage
+
+% =========================================================
+% ABSTRACT
+% =========================================================
+
+\chapter*{}
+\vspace*{-1.0in}
+\vspace{0.8in}
+\noindent
+{\fontsize{16}{20}\selectfont\bfseries ABSTRACT}
+\addcontentsline{toc}{chapter}{Abstract}
+\vspace{0.15in}
+
+The following report is prepared based on the completion of an internship with \textbf{FUEL}, Pune during 8 June - 20 October 2026 along with Salesforce Developer training conducted by \textbf{HSBC}. There were three different learning streams for the same. Firstly, through FUEL, a 200-hour course on Full Stack Java was created that included Core Java, Object-Oriented Design \& Data Structures, SQL, JDBC, JPA \& Hibernate, Spring Boot, REST APIs \& React. While on the other hand, the third stream included learning about online AWS Cloud Practitioner with help of AWS re/Start Labs. The second stream was provided independently by HSBC, that included a 11-day schedule of 66 hours for Salesforce Developer.
+
+For the practical assignment, I have developed \textbf{LifeLink} which is a web-based Blood Bank \& Donor Management System to optimize clinical donor appointment workflows, hospital blood inventory requisitions, and administrative oversight. The system connects voluntary blood donors, accredited recipient hospitals, and centralized blood bank administrators within a single secure web application. React.js with Vite is used in the frontend development, Spring Boot 3 with Java 21 LTS in the backend development providing secure REST APIs, while PostgreSQL is used for relational database persistence. The application utilizes stateless JWT authentication and role-based authorization for ADMIN, DONOR, and HOSPITAL users, dynamic inventory monitoring, cold-chain tracking, responsive dashboards, and full cloud deployment on Vercel and Render.
+
+\vspace{0.15in}
+
+\noindent\textbf{Keywords:} Java 21, Spring Boot 3, PostgreSQL, React, Vite, Tailwind CSS, REST API, JWT Authentication, Blood Bank Management, Render, Vercel, Cloud Deployment
+
+\clearpage
+
+\tableofcontents
+\clearpage
+
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\clearpage
+
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\clearpage
+
+\vspace{0.35in}
+
+\begin{center}
+    {\fontsize{18}{22}\selectfont\bfseries List of Abbreviations}
+\end{center}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\vspace{0.10in}
+\begin{longtable}{p{1.05in} p{4.70in}}
+\textbf{AI} & Artificial Intelligence \\
+\textbf{API} & Application Programming Interface \\
+\textbf{AWS} & Amazon Web Services \\
+\textbf{CRM} & Customer Relationship Management \\
+\textbf{CRUD} & Create, Read, Update, Delete \\
+\textbf{CSS} & Cascading Style Sheets \\
+\textbf{DI} & Dependency Injection \\
+\textbf{DML} & Data Manipulation Language \\
+\textbf{EC2} & Elastic Compute Cloud \\
+\textbf{FUEL} & Friends Union for Energising Lives \\
+\textbf{IAM} & Identity and Access Management \\
+\textbf{IDE} & Integrated Development Environment \\
+\textbf{IoC} & Inversion of Control \\
+\textbf{IT} & Information Technology \\
+\textbf{JDBC} & Java Database Connectivity \\
+\textbf{JPA} & Jakarta Persistence API \\
+\textbf{JPQL} & Jakarta Persistence Query Language \\
+\textbf{JSON} & JavaScript Object Notation \\
+\textbf{JSX} & JavaScript XML \\
+\textbf{LWC} & Lightning Web Components \\
+\textbf{MFA} & Multi-Factor Authentication \\
+\textbf{MVC} & Model-View-Controller \\
+\textbf{OOP} & Object-Oriented Programming \\
+\textbf{ORM} & Object-Relational Mapping \\
+\textbf{RDS} & Relational Database Service \\
+\textbf{REST} & Representational State Transfer \\
+\textbf{S3} & Simple Storage Service \\
+\textbf{SOQL} & Salesforce Object Query Language \\
+\textbf{SQL} & Structured Query Language \\
+\textbf{UI} & User Interface \\
+\end{longtable}
+\clearpage
+
+% =========================================================
+% MAIN MATTER
+% =========================================================
+
+\pagestyle{mainmatter}
+\pagenumbering{arabic}
+
+% =========================================================
+% CHAPTER 1: Introduction
+% =========================================================
+
+\begingroup
+\titleformat{\chapter}{\normalfont\bfseries\raggedright\fontsize{16}{20}\selectfont}{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\chapter{Introduction}
+\endgroup
+\section{Introduction to the IT Industry}
+
+The IT industry has become highly important in
+the context of digitalization of contemporary enterprises. Companies
+in different industries require software applications, databases,
+cloud services, and automation to run operations, process data,
+increase efficiency, and provide quality services. The growing use
+of digital technologies results in higher demands for secure and
+scalable software.
+Software development is a crucial part of the IT industry.
+The process includes many steps like requirement analysis, system
+architecture design, implementation, testing, deployment, and maintenance.
+Contemporary web applications usually have a three-tier architecture
+that includes presentation tier, business logic tier, and database tier.
+
+Full Stack Development is the development of both the front-end and
+the back-end of a software application. The front-end development
+consists of creating interactive and user-friendly user interfaces,
+while back-end development consists of coding for business logic,
+authentication, requests, and databases. Good communication between
+these parts guarantees the proper functioning of the application.
+The reason why Java is commonly used in enterprise applications is
+because of its object-oriented nature, portability, security, and
+ecosystem. The Spring Boot framework makes back-end development
+easier by providing dependency injection, auto-configuration,
+RESTful APIs, and database connectivity. React.js makes the
+development of interactive user interfaces easier. MySQL serves as a
+reliable place for structured storage of data.
+
+Apart from traditional software development, other innovative
+technologies including Artificial Intelligence, Data Science, Cloud
+Computing, and enterprise automation have revolutionized the IT
+sector. Cloud technologies like Amazon Web Services (AWS) allow
+organizations to host, manage, and scale their applications in a
+more effective manner. Platforms like Salesforce are used by the
+enterprise for customer relationship management, process
+automation, and application development.
+Students studying Artificial Intelligence and Data Science should
+have adequate knowledge about software engineering and cloud
+technologies because these technologies make use of data
+processing, application architecture, and scalable computing.
+Industrial training is a great way to bridge the gap between
+academic learning and industry requirement. Through industrial
+training, the student is able to learn about the latest development
+tools, programming frameworks, and cloud services along with other
+software development practices.
+\section{Overview of the Internship Programme}
+
+The internship conducted by \textbf{Friends Union for Energising Lives (FUEL)} from 8 June to 20 October 2026 was aimed at practical technical skills and industry-related learning experience. The course included both theoretical classes, practical programming, laboratory work, and application development.
+Full Stack Java Developer internship concentrated on the topics of Full Stack Java Development with React.js and AWS Cloud Practitioner online courses and AWS re/Start infrastructure labs. Besides that, a separate course of Salesforce Developer was taught by \textbf{HSBC} to learn about enterprise application development and business process automation.
+
+The Full Stack Java Developer training included 200 hours in 40 training days. It started with basic knowledge of Java programming, OOP, data structures, and solving problems. Then, it continued with topics like SQL, JDBC, JPA, Hibernate, Spring Framework, Spring Boot, RESTful APIs, and React.js.
+Training on Salesforce Developer was provided by HSBC and
+included 66 hours of study spread over 11 training days. During
+each training day, 3 hours were dedicated to the class room
+training, and 3 hours to practical learning using Salesforce
+Trailhead platform. Training was based on two modules –
+Salesforce Fundamentals and UI Development, and Development
+and Process Automation. Some key topics studied include standard
+and custom objects and fields, object relationships, security and
+access controls, Lightning Web Components (LWC), Apex
+programming, Salesforce Object Query Language (SOQL), and
+workflows with Salesforce Flow.
+
+Course work on AWS Cloud Practitioner included introduction
+to cloud computing concepts such as AWS Global Infrastructure,
+AWS Regions and Availability Zones, Identity and Access
+Management (IAM), core AWS services, security, and cloud
+pricing. AWS re/Start Infrastructure Labs included practical
+tasks with cloud resource management, networking, security,
+databases, and infrastructure operations.
+As part of practical application of the knowledge gained during
+the internship, I created \textbf{LifeLink -- Blood Bank \\& Donor Management System} which is a full-stack web application for hostel and
+student accommodation management. This system includes
+functions related to student registration, hostel management,
+rooms management, rooms assignment, maintenance requests,
+user management, administrative dashboards, and reporting.
+
+React.js, Spring Boot, and MySQL databases were used for the
+development of frontend applications, backend applications and
+RESTful APIs, respectively. The development of the software also
+included implementation of JWT-based authentication and role
+based authorization which enabled controlled access for
+administrators, wardens, students, and maintenance staff. This
+project was an excellent opportunity for gaining experience
+in full stack development, designing of the database, integration
+of the APIs, authentication and authorization.
+
+In conclusion, the internships were highly useful in gaining
+comprehensive experience in full stack software development,
+enterprise application development, and cloud computing.
+This enhanced my technical knowledge, problem solving skills,
+and knowledge about industry standards in software development.
+
+\section{Brief Introduction of the Organization}
+
+\textbf{FUEL (Friends Union for Energising Lives)} is a non-profit
+organization based out of Pune with emphasis on youth skills,
+career development, and making young people employable.
+This organization offers training programs which help bridge the gap
+between academic knowledge and industry requirement.
+
+During the internships, FUEL offered training in Full Stack Java
+Development with React.js, AWS Cloud Practitioner courses, and AWS
+re/Start program, whereas \textbf{HSBC} offered training in Salesforce
+Developer course.
+
+Offline FUEL training was held at the PGDERP Lab, Kamalnayan Bajaj
+Institute of Engineering and Technology, Baramati of Vidya
+Pratishthan under the supervision of Mr. Kiran Nikam, industrial
+trainer.
+
+\section{Overview of the Technology Domain}
+
+The internship program offered hands-on experience on Full Stack
+Java Development, relational databases, Salesforce application
+development, and AWS Cloud Computing. The above technology domains
+help in developing efficient and secure enterprise applications.
+
+In the Full Stack Java Development course, I got to learn Core Java,
+OOPs Concepts, Data Structures, Collections, Exception Handling,
+Multithreading and File Handling. In database management, I learned
+about SQL, MySQL, JDBC, JPA and Hibernate. In backend development,
+I had learned about Spring Core, Spring MVC, Spring Boot, REST,
+Spring Data JPA and transaction management. In frontend development
+using React.js, I learned JSX, Components, Props, State, Hooks, Forms
+and Routing.
+
+Salesforce Developer Training conducted at HSBC involved learning
+about cloud-based Customer Relationship Management (CRM),
+standard and custom objects, fields, relationships, security and
+access control, Lightning Web Components (LWC), reports, and
+dashboards. The training also involved Apex programming,
+SOQL, triggers, and automation of business process using
+Salesforce Flow.
+
+The AWS training included cloud computing basics, AWS Regions and
+Availability Zones, AWS Well-Architected Framework, the Shared
+Responsibility Model, IAM, Encryption, and Multi-Factor Authentication
+(MFA). The practical AWS re/Start activities involved Linux
+administration, cloud computing, Amazon VPC, EC2, S3, RDS,
+DynamoDB, Lambda, AWS CLI, CloudWatch, and cloud security.
+
+In the course of the practical project work, I created
+\textbf{LifeLink -- Blood Bank \\& Donor Management System} using Java, Spring Boot,
+React.js, and MySQL. This involves integrating frontend interfaces,
+RESTful APIs, backend business logic, and relational database.
+The system is secured with Spring Security and JWT-based
+authentication and authorization with roles. 
+
+The above training and practical experience helped me gain
+knowledge about full stack application architecture, database
+managements, enterprise automation, cloud infrastructure, and
+secure software development.
+
+\section{Organization of the Report}
+
+This report is structured into nine chapters on the Internship
+Programme, Technical Training, Project Development, Learning
+Outcomes, and References. The structure of the report is provided
+below:
+
+\begin{itemize}
+
+\item \textbf{Chapter 1 – Introduction:} Discusses the IT industry, internship
+programme, organization background, and technology domains used in training.
+
+\item \textbf{Chapter 2 -- Title / Problem Statement / Internship Objectives:} Provides details on the LifeLink project title, problem background, problem statement, internship objectives, and expected outputs.
+
+\item \textbf{Chapter 3 – Motivation / Scope / and Rationale of the Study:} Discusses reasons for LifeLink development, significance of digital blood bank administration, project scope, technology selection, practical relevance and limitations.
+
+\item \textbf{Chapter 4 – Methodological Details:} Gives methodological details of the training, system requirements, project development strategy, technologies, tools, procedures, testing approaches, and internship timetable.
+
+\item \textbf{Chapter 5 -- Weekly Work Summary:} Gives details about the weekly activities in Full Stack Java Development training, Salesforce Developer training by HSBC, AWS Cloud Practitioner coursework and AWS re/Start laboratory sessions.
+\item \textbf{Chapter 6 -- Project:}
+Describes the project in detail -- LifeLink -- Blood Bank \& Donor Management System, along with project objectives, system requirements, multi-tier cloud architecture, PostgreSQL database schema, Spring Boot backend implementation, React frontend design, stateless JWT security, live production cloud deployment on Vercel and Render, live UI screenshots, and validation test cases.
+
+\item \textbf{Chapter 7 -- Skills and Learning Outcomes:}
+Highlights the technical skills, practical knowledge, professional skills,
+development environment, and learning outcomes gained through the internship.
+
+\item \textbf{Chapter 8 -- Results / Analysis / Inferences
+and Conclusion:}
+Highlights the project outcomes, internship outcomes, challenges
+faced, limitations, conclusions, recommendations, and future development
+scope of the project.
+
+\item \textbf{Chapter 9 -- List of References:}
+Includes references of all technical documentation, web resources, learning
+tools, development tools, and institutional documentation used in the
+course of internship and project development.
+
+\end{itemize}
+
+% =========================================================
+% CHAPTER 2: Title / Problem Statement / Internship Objectives
+% =========================================================
+
+\begingroup
+\titleformat{\chapter}{\normalfont\bfseries\raggedright\fontsize{16}{20}\selectfont}{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\chapter{Title / Problem Statement / Internship Objectives}
+\endgroup
+
+\section{Internship Title}
+
+\textbf{Full Stack Java, Salesforce Developer and AWS Cloud
+Development Program}
+
+The internship program was made up of Full Stack Java
+Development and AWS Cloud Computing training done by FUEL and
+Salesforce Developer Training provided by HSBC. The skills gained from the internship were utilized in building the LifeLink project.
+
+\section{Background of the Problem}
+
+The processes of blood bank administration include
+the management of student data, the management of the hostel rooms,
+accommodation allocation, management of room availability, maintenance
+requests, and administrative processes management. Traditionally, these
+processes are done using either manual records, spreadsheets, or
+distinct software.
+
+Traditional methods of hostel management may result in data redundancy,
+data inconsistencies, wrong accommodation allocations, delays in
+communication, and increased administrative burden. Lack of an integrated
+system also complicates the process of retrieving information,
+management of room availability, management of student data, and
+maintenance requests. Data protection and data access control
+are also among important considerations of hostel management.
+
+The training offered during the internship, that is 200 hours of
+Full Stack Java Development, laid down the technical skills needed
+to build web applications from scratch. The topics included in the
+training were Java programming, Object-oriented programming,
+data structures, relational databases, Spring Boot, RESTful API,
+and React.js. Another exposure to building enterprise solutions was
+the HSBC Salesforce Developer training program. The courses taken
+on AWS Cloud Practitioner and AWS re/Start exposed me to cloud
+infrastructure, networking, security, databases, and resource management.
+
+In order to meet the limitations in traditional hostel management
+operations, I have created \textbf{LifeLink -- Blood Bank \\& Donor Management System}. This is a full-stack web application designed to simplify
+blood bank and transfusion logistics.
+This web application is built using Java and Spring Boot on the
+backend, React.js for frontend development, and MySQL for storing
+relational data. Communication between the frontend and backend is
+carried out through RESTful APIs.
+
+It served as a platform for me to put into practice my technical knowledge learned at work, which was aimed at enhancing my skills in software architecture, database design, application security, and full stack integration.
+
+\section{Problem Statement}
+Manual processes and use of spreadsheets for hostel management have limitations such as data inaccuracy, room allocation issues, and increased administrative overheads.
+
+\textbf{LifeLink -- Blood Bank \\& Donor Management System} is a web-based
+application that helps resolve such issues by implementing a student
+management module, room allocation module, maintenance module,
+and administration module in a web portal using Java, Spring
+Boot, React.js, and MySQL with token-based authentication and
+role-based authorization.
+
+\section{Aim and Objectives of the Internship}
+The main objective of the internship was skill development in
+Full Stack Java Development, Salesforce Development, and AWS Cloud
+Computing. The learning was then utilized to build
+\textbf{LifeLink -- Blood Bank \\& Donor Management System} incorporating frontend
+development, backend services, database management, and application security.
+This process helped improve my problem-solving skills.
+
+\textbf{A. Full Stack Java Development}
+\begin{itemize}
+    \item Gain expertise in Java programming, data types,
+    operators, and control statements.
+    \item Learn Object Oriented Programming concepts, including
+    Encapsulation, Inheritance, Polymorphism and Abstraction.
+    \item Get familiar with data structures, algorithms and
+    problem solving methods.
+    \item Learn about exception handling, multithreading,
+    collections, file input/output and JVM concepts.
+    \item Work on database related activities using MySQL, JDBC,
+    JPA and Hibernate.
+    \item Develop backend functionalities using Spring Boot,
+    Spring MVC, dependency injection and RESTful web services.
+    \item Develop interactive front end applications using
+    React.js, hooks, routing and API integration.
+\end{itemize}
+
+\textbf{B. Salesforce Developer Certification Course (HSBC)}
+\begin{itemize}
+    \item Learn about Salesforce objects, fields, records,
+    and relationships.
+    \item Configure profiles, permission sets, and sharing rules.
+    \item Develop user interface using Lightning Web
+    Components (LWC), page layouts, and Lightning pages.
+    \item Develop reports and dashboards to analyze the
+    business data.
+    \item Implement Apex classes, SOQL queries and DML operations.
+    \item Learn about governor limits, triggers and business
+    process automation using Salesforce flow.
+    \item Solve practical questions in Salesforce Trailhead. 
+\end{itemize}
+
+\noindent\textbf{C. AWS Cloud Practitioner and AWS re/Start Training}
+\begin{itemize}
+    \item Knowledge of cloud computing basics, AWS global 
+    infrastructure, and Well-Architected Framework.
+    \item Study IAM, encryption, MFA, and Shared
+    Responsibility Model.
+    \item Practical training on Linux administration,
+    networking, and system security.
+    \item Learn about AWS services like EC2, S3, VPC, RDS,
+    DynamoDB, and Lambda.
+    \item Cloud resource management with AWS CLI, CloudWatch,
+    and AWS Systems Manager.
+    \item Learn about cloud pricing, billing, scalability,
+    and cost optimization.
+    \item Hands-on exercises on infrastructure and deployment
+    with AWS re/Start labs.
+\end{itemize}
+
+\noindent\textbf{D. LifeLink -- Blood Bank \\& Donor Management System}
+\begin{itemize}
+    \item Identification of the problems faced in the process of
+    blood bank administration and its requirements.
+    \item Implementation of centralized full stack application
+    with Spring Boot, React.js, and MySQL.
+    \item Development of RESTful APIs for students management,
+    room management, room allocation, and maintenance requests.
+    \item Relational database design and persistence with
+    Spring Data JPA and Hibernate.
+    \item Implementation of Spring Security, JWT-based
+    authentication, and role-based authorization.
+    \item Frontend and backend interfaces development and
+    integration.
+    \item Application testing and integration.
+\end{itemize}
+
+\section{Expected Outcome and Deliverables}
+
+Some of the expected outcomes and deliverables for the
+internship programme include:
+
+\begin{itemize}
+    \item Java programs on OOP, Collections, Data Structures,
+    Multithreading, File Handling, and Exception Handling.
+
+    \item Database practice questions on MySQL, SQL, JDBC, JPA, and
+    Hibernate.
+
+    \item Backend RESTful APIs with Spring Boot and Frontend
+    Applications with React.js.
+
+    \item Salesforce Models, Lightning Web Components, Apex
+    Programs, SOQL Queries, Automation Flows and Trailhead Exercises.
+
+    \item Practical skills in AWS Cloud Infrastructure, Linux,
+    Networking, Security and Resource Management with AWS re/Start Labs.
+
+    \item A working LifeLink -- Blood Bank \\& Donor Management System including
+    database integration, authentication and role-based authorization and
+    dashboards.
+
+    \item The source code and technical documentation for the project
+    including the system architecture, database architecture,
+    implementation, screen shots, testing and limitations.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Objectives of Training and Expected Outcomes}
+\label{tab:objectives_outcomes}
+\begin{tabular}{|p{1.35in}|p{1.95in}|p{2.30in}|}
+\hline
+\textbf{Area} & \textbf{Subjects Involved} &
+\textbf{Expected Learning Outcome} \\ \hline
+
+Java Programming &
+Core Java, OOP, exceptions, collections, multithreading &
+Ability to write structured Java programs based on object
+oriented concepts. \\ \hline
+
+Data Structures &
+Arrays, lists, stacks, queues, trees, heaps, hash tables &
+Use appropriate data structures and algorithms to solve
+problems. \\ \hline
+
+Database Management &
+SQL, MySQL, JDBC, JPA, Hibernate &
+Development of relational databases and their integration
+with Java applications. \\ \hline
+
+Backend Development &
+Spring Framework, Spring Boot, Spring MVC, REST APIs &
+Development of layered backend services and RESTful APIs. \\ \hline
+
+Frontend Development &
+React.js, JSX, components, hooks, routing &
+Ability to develop interactive user interfaces and integrate
+backend services. \\ \hline
+
+Application Security &
+Spring Security, JWT, role-based authorization &
+Ability to implement secure authentication and controlled
+access to application resources. \\ \hline
+
+Salesforce Development &
+Objects, LWC, Apex, SOQL, Flows &
+Ability to develop CRM applications, configure access
+controls and automate business processes. \\ \hline
+
+AWS Cloud Practitioner &
+Cloud fundamentals, IAM, EC2, S3, pricing &
+Knowledge of cloud architecture, services, security and
+pricing. \\ \hline
+
+LifeLink Project &
+Java, Spring Boot, React.js, MySQL, JWT, REST APIs &
+Development of a secure full-stack application for
+management of hostels centrally. \\ \hline
+
+\end{tabular}
+\end{table}
+
+In general, the internship was focused on applying knowledge of
+software engineering, database management, enterprise applications,
+and cloud computing.
+
+% =========================================================
+% CHAPTER 3: Motivation / Scope / and Rationale of the Study
+% =========================================================
+\begingroup
+\titleformat{\chapter}
+{\normalfont\bfseries\raggedright\fontsize{16}{20}\selectfont}
+{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\chapter{Motivation / Scope / and Rationale of the Study}
+\endgroup
+
+\section{Motivation for Selecting the Internship Domain}
+
+The rising demand for professional software developers has
+emphasized the significance of Full Stack Development, database
+managements, enterprise applications development and cloud
+computing. The choice of an internship program that integrated all
+the above-mentioned areas offered a chance to develop skills that
+would match the industry demands.
+
+The selection of Java and Spring Boot was made based on their
+usage in backend enterprise application development, while React.js
+offered practical insight into frontend development technologies.
+The usage of MySQL, JDBC, JPA and Hibernate contributed to
+strengthening my understanding of relational databases and
+application integration.
+
+Salesforce Developer training at HSBC offered a practical insight
+into CRM systems, enterprise application development, and business
+process automation. AWS Cloud Practitioner coursework and AWS
+re/Start training offered me a chance to expand my knowledge in
+cloud infrastructure, Linux administration, networking and security.
+
+\textbf{Development of LifeLink -- Blood Bank \\& Donor Management System} was driven by the necessity of simplification of
+conventional hostel management using a centralized system. This project allowed utilizing the gained technical expertise
+to solve a real-life problem which included full stack development, database modeling, RESTful API creation, user
+authentication, and role-based authorization.
+
+In general, the choice of the area for internships was driven by the desire to enhance technical expertise,
+problem-solving skills, and software development skills.
+
+\section{Rationale for the Research}
+
+In hostel management, keeping records of students, availability
+of rooms, allocations, and maintenance queries is involved. The
+manual method and spreadsheet system might lead to conflicting
+records, delays in communication, and heavy workload for
+administration.
+
+\textbf{LifeLink -- Blood Bank \\& Donor Management System}
+helps in addressing these issues by providing an online system.
+The software utilizes technologies like Java, Spring Boot,
+React.js, and MySQL in order to make hostel management easier.
+The security is ensured using Spring Security and JWT.
+
+This project is an example of full stack development,
+relational database management, RESTful API, and secure
+software engineering.
+
+\section{Scope of the Project}
+
+The internship program comprised three main training disciplines,
+namely:
+
+\begin{itemize}
+
+\item \textbf{Core Java:} Variables, data types, operators,
+arrays, strings, conditional constructs, and looping.
+
+\item \textbf{Object Oriented Programming:} Classes, objects,
+constructors, encapsulation, inheritance, polymorphism,
+abstraction, interfaces, and access specifiers.
+
+\item \textbf{Java Utilities and Problem Solving:} Collections,
+lists, stacks, queues, hash maps, trees, heaps, lambda
+functions, and Streams API.
+
+\item \textbf{Concurrency and File Manipulation:} Multithreading,
+synchronization, locks, deadlocks, file operations,
+serialization, and exception handling.
+
+\item \textbf{Database Programming:} Design of relational
+databases, SQL commands, MySQL, JDBC, \texttt{PreparedStatement},
+and \texttt{ResultSet}.
+
+\item \textbf{Persistence and Backend Development:} JPA,
+Hibernate, Spring Core, dependency injection, Spring Boot,
+Spring MVC, RESTful web services, Spring Data JPA, and
+transaction management.
+
+\item \textbf{Frontend Development and Integration:} React.js,
+JSX, components, props, state, hooks, forms, routing,
+and REST API integration.
+
+\item \textbf{Application Security:} Spring Security,
+JWT-based security, password encryption, and role-based
+authorization.
+
+\item \textbf{Salesforce Foundations and UI Development:} Objects,
+fields, relationships, profiles, permission sets, sharing
+rules, Lightning Web Components, page layouts, record
+types, reports, and dashboards.
+
+\item \textbf{Salesforce Development and Process Automation:}
+Apex classes, SOQL, DML, governor limits, bulkification,
+Flows, triggers, unit testing, debug logs, and asynchronous
+Apex.
+
+\item \textbf{AWS Cloud Practitioner:} Cloud basics,
+regions, Availability Zones, Well-Architected Framework,
+shared responsibility model, IAM, encryption, MFA,
+fundamental AWS services, pricing, and cost optimization.
+
+\item \textbf{AWS re/Start:} Linux server administration, scripting,
+networking, security, Amazon EC2, VPC, S3, RDS,
+DynamoDB, Lambda, AWS CLI, CloudWatch, and AWS Systems
+Manager.
+
+\end{itemize}
+
+\noindent The scope of the \textbf{LifeLink -- Blood Bank \\& Donor Management System} is:
+
+\begin{itemize}
+
+\item Centralized management of student, hostel, and room
+details.
+
+\item Room allocation and room availability \& occupancy
+management.
+
+\item Management and tracking of hostel maintenance
+requests.
+
+\item Authentication and role-based access for
+administrators, wardens, students, and maintenance
+staff.
+
+\item Development of dashboards and reporting based on
+different roles.
+
+\item Implementation of REST APIs with Spring Boot and
+integration with databases using MySQL, JPA, and
+Hibernate.
+
+\item Development of web applications using React.js
+with backend service integration.
+
+\item Testing APIs, exceptions, and application debugging.
+
+\end{itemize}
+
+Such features as biometric attendance system, Internet of Things-
+based hostel management system, custom mobile apps, artificial
+intelligence-based room allocation system, and mass production 
+deployment are among potential future additions that fall 
+outside the current project scope.
+
+\section{Relevance of the Project for the Organization}
+
+The internship programme consisted of Full Stack Java Development,
+Database Management, Salesforce Development and AWS Cloud Computing.
+
+The \textbf{LifeLink -- Blood Bank \\& Donor Management System} serves as an
+example of how a unified digital platform can help to make
+the process of hostel management simpler, less labor-intensive,
+improve records keeping and room allocation and maintenance
+activities.
+
+From the educational point of view, the project allowed to
+gain practical knowledge in software architecture, development
+of RESTful API, database integration, authentication,
+authorization, frontend-backend communication.
+
+\section{Constraints of the Study}
+
+Taking into account the relatively short internship and
+extensive nature of the curriculum, there was a difference in
+the depth of education in different areas. The Full Stack Java
+and Salesforce trainings were held according to scheduled
+timetable, while AWS Cloud Practitioner education and AWS
+re/Start lab were completed online.
+
+The LifeLink project is aimed at providing basic functionality
+of the hostel management system, taking into account available
+technological resources and duration of the internship. Further
+deployment, testing under heavy load conditions, security audit,
+automation will need more time.
+
+Possible future developments may include deployment of the
+system in the cloud, notifications, mobile app, reporting
+and database optimization.
+% =========================================================
+% CHAPTER 4: Methodological Details
+% =========================================================
+
+\begingroup
+\titleformat{\chapter}{\normalfont\bfseries\raggedright\fontsize{16}{20}\selectfont}{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\chapter{Methodological Details}
+\endgroup
+\section{Overview of the Adopted Methodology}
+
+The learning process was conducted using an organized methodology
+of learning which included instructor-led training, theoretical
+learning, coding, lab exercises and project development.
+The programme was split into three main training sections.
+
+The first section was made up of 200 hours of Full Stack Java
+Development training over a period of 40 days. The topics
+included Core Java, OOP, data structures, SQL, JDBC, JPA, Hibernate,
+Spring Framework, Spring Boot, RESTful APIs, and React.js.
+
+The second section was the Salesforce Developer training provided
+by HSBC over a period of 11 days, which involved 66 hours of class
+instruction and Salesforce Trailhead activities. The training
+included Salesforce Fundamentals \& UI Development, followed by
+Development \& Process Automation.
+
+The last section entailed online AWS Cloud Practitioner coursework
+and AWS re/Start training, which included cloud fundamentals,
+Linux Administration, Networking, Security, Database services, AWS
+CLI and cloud infrastructure management.
+
+Learning activities were:
+\begin{itemize}
+    \item Conceptual classes and code demonstrations by the instructor.
+    \item Programming and solving problems using Java.
+    \item Database exercises using SQL, JDBC, JPA, and Hibernate.
+    \item Application development in the backend and frontend.
+    \item Salesforce Trailhead exercises and automation tasks.
+    \item AWS cloud learning and re/Start infrastructure labs.
+    \item Project development, testing, evaluation, and refinement.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.92\textwidth}{!}{%
+        \begin{tikzpicture}[
+            box/.style={
+                rectangle,
+                rounded corners=4pt,
+                draw=black!75,
+                line width=0.8pt,
+                fill=blue!6,
+                text width=3.1cm,
+                minimum height=1.25cm,
+                align=center,
+                font=\small\bfseries
+            },
+            arrow/.style={
+                ->,
+                line width=1pt,
+                draw=black!75
+            }
+        ]
+            
+            % Top row
+            \node[box] (step1) at (0, 0)
+            {Introduction to Training};
+
+            \node[box] (step2) at (4.2, 0)
+            {Conceptual Learning};
+
+            \node[box] (step3) at (8.4, 0)
+            {Hands-on Learning};
+
+            % Bottom row
+            \node[box] (step4) at (8.4, -2.35)
+            {Technology Implementation};
+
+            \node[box] (step5) at (4.2, -2.35)
+            {Project Development \& Evaluation};
+
+            \node[box] (step6) at (0, -2.35)
+            {Learning Outcomes};
+
+            % Directional arrows
+            \draw[arrow] (step1.east) -- (step2.west);
+            \draw[arrow] (step2.east) -- (step3.west);
+            \draw[arrow] (step3.south) -- (step4.north);
+            \draw[arrow] (step4.west) -- (step5.east);
+            \draw[arrow] (step5.west) -- (step6.east);
+
+        \end{tikzpicture}%
+    }
+    \caption{Internship Training Methodology}
+    \label{fig:training_methodology}
+\end{figure}
+
+\section{Requirement Collection and Analysis}
+
+Requirement collection was mainly based on the need to
+identify the required technical competencies and functional
+requirements for undertaking internship training and
+developing the LifeLink project.
+
+\noindent\textbf{A. Requirement for Training}
+
+\begin{itemize}
+    \item Skills in Core Java, OOP, data structures, and
+    problem-solving skills.
+
+    \item Knowledge in relational databases, SQL, MySQL,
+    JDBC, JPA, and Hibernate.
+
+    \item Skills in creating layered backend applications
+    through Spring Boot and RESTful APIs.
+
+    \item Skills in creating dynamic frontend interfaces
+    using React.js.
+
+    \item Skills in understanding application security,
+    authentication and role-based authorization.
+
+    \item Skills in Salesforce data modeling, UI creation,
+    security, and process automation.
+
+    \item Skills in AWS cloud services, Linux,
+    networking, security, and infrastructure management.
+\end{itemize}
+
+\noindent\textbf{B. Requirement for LifeLink Project}
+
+\begin{itemize}
+    \item Centralization of management of information on
+    students, hostels, and rooms.
+
+    \item Room allocation and occupancy management.
+
+    \item Maintenance requests management and tracking.
+
+    \item Application authentication and role-based
+    authorization.
+
+    \item Role-specific dashboards and administrative
+    interface creation.
+
+    \item Integration of React.js frontend with Spring Boot
+    RESTful API and MySQL database.
+
+    \item Data validation, exception handling, functional
+    testing, and application integration.
+\end{itemize}
+
+The gathered requirements were used as the basis for
+the selection of technology, design of architecture,
+and implementation of the LifeLink application.
+
+\section{System Design and Planning}
+
+The internship involved a systematic learning approach starting
+from Core Java, OOP, and data structures followed by database
+management through SQL, JDBC, JPA, and Hibernate. Backend and
+frontend development was later introduced through Spring Boot and
+React.js.
+
+Salesforce Developer certification training involved moving from
+data modeling, security, UI development, and reporting to Apex
+programming, SOQL, triggers, and automation. The AWS Cloud
+Practitioner course training and AWS re/Start lab training
+provided practical hands-on experience in cloud computing,
+Linux, networking, and security.
+
+The development of \textbf{LifeLink -- Blood Bank \\& Donor Management System}
+entailed a systematic process which included requirements
+analysis, database design, backend design, RESTful API design,
+frontend design, authentication, role-based authorization,
+system integration, and testing.
+
+\section{Tools, Technologies, and Programming Languages Used}
+
+\begin{longtable}{|p{1.40in}|p{1.65in}|p{2.55in}|}
+\caption{Tools and Technologies Discussed}
+\label{tab:tools_technologies} \\
+\hline
+\textbf{Technology / Tool} &
+\textbf{Purpose of Technology / Tool in the Program} &
+\textbf{Subjects Studied} \\ \hline
+\endfirsthead
+
+\hline
+\textbf{Technology / Tool} &
+\textbf{Purpose of Technology / Tool in the Program} &
+\textbf{Subjects Studied} \\ \hline
+\endhead
+
+Java &
+Primary programming language &
+Syntax, OOP, collections, exceptions, multithreading \\ \hline
+
+Data Structures &
+Problem solving &
+Arrays, lists, stacks, queues, hash tables, trees, heaps \\ \hline
+
+SQL / MySQL &
+Relational database management system &
+CRUD operations, joins, grouping, keys, constraints,
+database relations \\ \hline
+
+JDBC &
+Database connectivity &
+Drivers, connections, PreparedStatement, ResultSet \\ \hline
+
+JPA / Hibernate &
+Object-relation mapping &
+Entities, relationships, EntityManager, JPQL,
+Criteria API \\ \hline
+
+Spring Framework &
+Application configuration &
+IoC, dependency injection, bean lifecycle,
+BeanFactory, ApplicationContext \\ \hline
+
+Spring Boot / MVC &
+Backend programming &
+Auto-configuration, controllers, layered architecture,
+request mapping, RESTful services \\ \hline
+
+Spring Data JPA &
+Persistence layer &
+Repositories, CRUD operations, query methods,
+transaction management \\ \hline
+
+Spring Security &
+Application security &
+Security configuration, authentication,
+role-based authorization \\ \hline
+
+JWT &
+Token-based authentication &
+Token generation, validation, stateless authentication
+\\ \hline
+
+React.js &
+Front-end Development &
+JSX, Components, State, Props, Hooks, Forms,
+Routing, and API Integration \\ \hline
+
+Postman / Swagger &
+API Testing and Documentation &
+HTTP requests, Response Validation,
+Endpoint Testing, and API Documentation \\ \hline
+
+Salesforce Platform &
+Enterprise CRM Development &
+Objects, Fields, Relationships, Security,
+Reports, and Dashboards \\ \hline
+
+Lightning Web Components &
+Salesforce User Interface Development &
+Components, Events, Lifecycle Hooks, and Styling \\ \hline
+
+Apex / SOQL &
+Salesforce Back-end Logic &
+Classes, Methods, Queries, DML,
+Governor Limits, and Triggers \\ \hline
+
+Salesforce Flow &
+Business Process Automation &
+Workflow Automation and Record-Triggered Flows \\ \hline
+
+Salesforce Trailhead &
+Salesforce Hands-on Training &
+Guided Modules, Challenges, and Platform Exercises \\ \hline
+
+Linux / Bash &
+System Administration &
+Linux Commands, Permissions, Users, Processes,
+Services, and Shell Scripting \\ \hline
+
+AWS Cloud Services &
+Cloud Infrastructure &
+Amazon EC2, S3, RDS, DynamoDB,
+Lambda, and Managed Services \\ \hline
+
+Amazon VPC &
+Cloud Networking &
+Subnets, Route Tables, Security Groups,
+IP Addressing, and Network Configuration \\ \hline
+
+AWS Identity and Security &
+Cloud Security and Access Management &
+IAM, MFA, Encryption, Shared Responsibility Model,
+and System Hardening \\ \hline
+
+AWS CLI &
+Cloud Resource Management &
+CLI Configuration, Resource Provisioning,
+and Infrastructure Operations \\ \hline
+
+Amazon CloudWatch &
+Infrastructure Monitoring &
+Metrics, Logs, Alarms, and Resource Monitoring \\ \hline
+
+AWS Systems Manager &
+Infrastructure Administration &
+Instance Management and Operational Activities \\ \hline
+
+Cloud Architecture \& Cloud Economics &
+Cloud architecture and economics &
+Regions, availability zones, well architected framework, and pricing \\ \hline
+
+AWS re/start Labs &
+Cloud Infrastructure Skills Training &
+Linux systems administration, networking, security,
+database administration, cloud deployment, and troubleshooting \\ \hline
+
+\end{longtable}
+
+\section{Approach to Development and Implementation}
+
+The intern was trained on various technologies in a concept-oriented and
+practical way. Java education was carried out from the basics of programming,
+object-oriented programming (OOP), and data structures to database programming,
+ORM, and full stack development using Spring Boot and React.js. The training on
+Salesforce included both classroom sessions and Trailhead practice exercises,
+and the training on AWS Cloud Practitioner and AWS re/Start included both
+theoretical and hands-on labs on cloud infrastructures.
+
+The development of \textbf{LifeLink -- Blood Bank \\& Donor Management System} included
+the following steps:
+
+\begin{itemize}
+    \item Requirements analysis and identification of functional modules.
+    \item Relational database designing and ER diagramming.
+    \item Layered backend development using Spring Boot, i.e., controllers,
+    services, and repositories.
+    \item API development using REST and database connection through Spring Data
+    JPA and Hibernate.
+    \item Frontend development using React.js, components, hooks, routing, and
+    APIs integration.
+    \item Implementation of Spring Security, token based authentication, and
+    authorization based on user roles.
+\end{itemize}
+
+\section{Testing and Validation Methods}
+
+In the internship period, Java and data structures were tested by providing
+sample input values. SQL queries and DBMS transactions were validated
+by relational tables, while Salesforce Trailhead and AWS re/Start labs helped validate
+the respective training modules.
+
+The testing and validation methods for LifeLink were as follows:
+
+\begin{itemize}
+    \item \textbf{API Testing:} Validation of the REST APIs,
+    HTTP methods, status codes, and responses using Postman
+    or Swagger.
+
+    \item \textbf{Database Testing:} Validation of the CRUD operations,
+    entity relationships, and data consistency.
+
+    \item \textbf{Frontend Testing:} Validation of the UI elements,
+    forms, navigations, and API integration.
+
+    \item \textbf{Security Testing:} Validation of the user authentication,
+    JWT verification, and RBAC.
+
+    \item \textbf{Functional Testing:} Validation of the student
+    management, room assignment, maintenance request, and
+    administrative tasks.
+
+    \item \textbf{Integration Testing:} Validation of communication
+    between the front-end, back-end, and database.
+\end{itemize}
+
+\section{Project Timeline and Work Plan}
+
+The Full Stack Java Development training included 200 hours of
+coursework spread over 40 days of training as illustrated in
+Table~\ref{tab:eight_week_plan}.
+
+The Salesforce Developer training was done at HSBC and had 66
+hours of coursework, which included classroom and Trailhead learning
+on Salesforce. The AWS Cloud Practitioner and AWS re/Start were
+done online in order to gain skills in cloud computing and cloud
+infrastructure management.
+
+The LifeLink project implemented the technical skills gained
+from the Full Stack Java Development training in system design,
+development, and testing.
+
+\begin{table}[H]
+\centering
+\caption{Full Stack Java Training Program for Eight Weeks}
+\label{tab:eight_week_plan}
+\begin{tabular}{|p{0.55in}|p{0.80in}|p{2.05in}|p{2.10in}|}
+\hline
+\textbf{Week} &
+\textbf{Training Days} &
+\textbf{Major Topics} &
+\textbf{Focus} \\ \hline
+
+1 & 1 -- 5 &
+Java basics and strings &
+Basic programming concepts and Java problems. \\ \hline
+
+2 & 6 -- 10 &
+OOP, wrapper classes and collections &
+Object-oriented programming and collection libraries. \\ \hline
+
+3 & 11 -- 15 &
+Arrays, lists, stacks, queues, and hash tables &
+Data structures realization and problems solving. \\ \hline
+
+4 & 16 -- 20 &
+Trees, heaps, lambdas, streams and threads &
+Data structures and multithreading. \\ \hline
+
+5 & 21 -- 25 &
+Synchronization, file I/O, exceptions, SQL and JDBC &
+Concurrency, databases, and connectivity. \\ \hline
+
+6 & 26 -- 30 &
+JPA, Hibernate, Spring Framework and Spring Boot &
+ORM, DI, backend design and RESTful APIs. \\ \hline
+
+7 & 31 -- 35 &
+Spring and React.js advanced topics &
+Backend services, APIs testing and front-end. \\ \hline
+
+8 & 36 -- 40 &
+Full stack application and final test &
+Integration of all parts, debugging, and testing. \\ \hline
+
+\end{tabular}
+\end{table}
+
+% =========================================================
+% CHAPTER 5: Weekly Work Summary
+% =========================================================
+
+\begingroup
+\titleformat{\chapter}{\normalfont\bfseries\raggedright\fontsize{16}{20}\selectfont}{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\chapter{Weekly Work Summary}
+\endgroup
+
+In this chapter, I will cover the activities done in the Full
+Stack Java Development Programme of 40 days, divided into
+eight training weeks, and their relationship with the LifeLink
+Project. Also, I will talk about the 11-day Salesforce Developer
+training, AWS Cloud Practitioner Coursework of 11 days, and AWS
+re/Start practical infrastructure training of 8 weeks.
+
+\section{Week 1: Java Fundamentals}
+\textbf{Training Days 1 -- 5 | Date: 08/06/2026 to 12/06/2026}
+
+\textbf{Task Assigned:}
+\begin{itemize}
+    \item Understanding Java data types, variables, and literals.
+    \item Studying stack memory, heap memory, and method arguments.
+    \item Working with one-dimensional and two-dimensional arrays.
+    \item Working with operators, conditional statements, and loops.
+    \item Understanding string operations and naming conventions.
+\end{itemize}
+
+\textbf{Work Done:} Learned the structure of Java programs,
+variables, data types, operators, conditional statements, and loops.
+Created some basic programs using arrays and worked with
+\texttt{String}, \texttt{StringBuilder}, and \texttt{StringBuffer}.
+
+\textbf{Learning and Outcome:} Built a solid foundation on Java
+programming, logic building, control structures, and basic problem
+solving.
+
+\textbf{Application in LifeLink Project:} Java fundamentals
+were used to process the input data of the students, validate
+input, implement business rules, and manage application data.
+
+\section{Week 2: OOP, Wrapper Classes and Collections}
+\textbf{Training Days 6 -- 10 | Date: 15/06/2026 to 19/06/2026}
+
+\textbf{Task Assigned:}
+\begin{itemize}
+    \item To understand classes, objects, and constructors.
+    \item Encapsulation, coupling, and cohesion.
+    \item Inheritance and runtime polymorphism.
+    \item Abstract classes, interfaces and access modifiers.
+    \item Wrapper classes, autoboxing and collections.
+\end{itemize}
+
+\textbf{Work Done:} Developed object oriented programs using constructors, encapsulation, inheritance, abstraction and polymorphism. Learnt about collection classes like ArrayList, HashMap, Set and Queue. Along with this, wrapper classes and object comparison were also learnt.
+
+\textbf{Learning and Outcome:} Learnt about the benefits of object-oriented approach for reusability, modularity and separation of concerns.
+
+\textbf{LifeLink Project:} Principles of OOP assisted in designing entity classes, service interfaces, service implementation, controllers, repositories and DTOs.
+
+\section{Week 3: Data Structures and Problem Solving}
+\textbf{Training Days 11 -- 15 | Date: 22/06/2026 to 27/06/2026}
+
+\textbf{Assigned Task:}
+\begin{itemize}
+    \item Solving array-based programming questions.
+    \item Learning and practicing list manipulations.
+    \item Understanding the operations and application of stack.
+    \item Understanding the operations and application of queue.
+    \item Hash tables for fast data access.
+\end{itemize}
+
+\textbf{Work Done:} Implemented array and list manipulations,
+stack and queue operations, and hash based lookup algorithms.
+Practiced the problem solving exercise with the help of different
+test cases and boundary values.
+
+\textbf{Outcome of Learning:} Enhanced analytical skills,
+data structures knowledge, algorithm implementation,
+and problem solving skills.
+
+\textbf{Relevance to LifeLink Project:} Information about lists,
+maps, and collections was helpful for the handling of
+student details, room details, allocation details, and API responses.
+
+\section{Week 4: Trees, Heaps and Advanced Java}
+\textbf{Training Days 16 -- 20 | Date: 29/06/2026 to 03/07/2026}
+
+\textbf{Task Assigned:}
+\begin{itemize}
+    \item Get familiar with trees and its operations.
+    \item Get introduced to heaps and priority based operations.
+    \item Practise working with functional interfaces and lambda expressions.
+    \item Do collection operations using stream API.
+    \item Learn about thread creation.
+\end{itemize}
+
+\textbf{Work Done:} Worked on implementing basic tree and heap operations,
+functional interfaces, lambda expressions and method references. Also practised
+working with stream API operations such as \texttt{filter}, \texttt{map},
+\texttt{reduce}. Learned about thread creation using \texttt{Thread} and
+\texttt{Runnable} interfaces.
+
+\textbf{Learning and Outcome:} Gained knowledge about non-linear data
+structures, functional programming, collection transformations and concurrent execution.
+
+\textbf{Application in LifeLink Project:} Knowledge about collection processing
+helped in filtering student data, transformation of application data, processing
+of room information and creation of structured response. Threads were studied as a
+Java concept only and not as part of LifeLink project.
+
+\section{Week 5: Concurrency, File Handling, SQL and JDBC}
+\textbf{Training Days 21 -- 25 | Date: 06/07/2026 to 11/07/2026}
+
+\textbf{Task Assigned:}
+\begin{itemize}
+    \item Learn about synchronization, locks, and deadlocks.
+    \item Practice file handling and serialization.
+    \item Implement exception handling and custom exceptions.
+    \item Practice SQL CRUD operations using MySQL.
+    \item Learn about joins, constraints, keys, and JDBC.
+\end{itemize}
+
+\textbf{Work Done:} Learned about thread synchronization, file
+handling, serialization, and exception handling. Practiced SQL queries 
+for \texttt{SELECT}, \texttt{INSERT}, \texttt{UPDATE}, \texttt{DELETE}, 
+joins, grouping, and constraints. Connected to database using JDBC,
+\texttt{PreparedStatement}, and \texttt{ResultSet}.
+
+\textbf{Learning and Outcome:} Learned about relational database
+operations, database connectivity, exception management, and concurrency 
+problems.
+
+\textbf{Application in LifeLink Project:} The SQL and database
+learning helped designing the relational tables for students,
+hostels, rooms, allocations, and maintenance requests. Exception handling 
+helped with backend request processing.
+
+
+\section{Week 6: JPA, Hibernate and Spring Boot}
+\textbf{Training Days 26 -- 30 | Date: 13/07/2026 to 19/07/2026}
+
+\textbf{Task Assigned:}
+\begin{itemize}
+    \item Study JPA entities and entity relationships.
+    \item Practice basics of JPQL and Criteria API.
+    \item Learn about Spring IoC, dependency injection and bean lifecycle.
+    \item Configure Spring Boot projects and database properties.
+    \item Design REST controllers and Spring Data JPA repositories.
+\end{itemize}
+
+\textbf{Work Done:} Implemented entity mappings and persistence operations
+using JPA and Hibernate. Learnt Spring IoC, dependency injection and bean lifecycle.
+Implemented Spring Boot projects using controllers, services, repositories,
+JSON response and transactions.
+
+\textbf{Learning and Outcome:} Learnt about layered backend architecture,
+object relational mapping, dependency management and RESTful API development.
+
+\textbf{Application in LifeLink Project:} The backend of LifeLink project
+was implemented using Spring Boot, Spring Data JPA and Hibernate framework.
+
+\section{Week 7: Advanced Spring and React Fundamentals}
+\textbf{Training Days 31 -- 35 | Date: 20/07/2026 to 24/07/2026}
+
+\textbf{Task Assigned:}
+\begin{itemize}
+    \item Learn Spring Data REST and Global Exception Handling.
+    \item Test and document APIs using Postman and Swagger.
+    \item Develop React.js Components using JSX.
+    \item Work on props, state, hooks, forms, and UI events.
+    \item Front-end Routing and Integration with REST API.
+\end{itemize}
+
+\textbf{Work Done:} Learnt how to test and document REST API
+using Postman and Swagger. Also learned global exception
+handling and developed React.js UIs using JSX, components,
+props, state, hooks, forms, React Router, and API requests.
+
+\textbf{Learning and Outcome:} Acquired knowledge about
+front-end architecture, component-based development,
+HTTP communications, API testing and application integration.
+
+\textbf{Application in LifeLink Project:} React.js was useful
+in developing login interfaces, student and room management
+interfaces, role-based dashboards, forms and API integration.
+
+\section{Week 8: Project Planning, Integration and Evaluation}
+\textbf{Training Days 36 -- 40 | Date: 27/07/2026 to 30/07/2026}
+
+\textbf{Task Assigned:}
+\begin{itemize}
+    \item Integration of React.js frontend with Spring Boot backend.
+    \item Designing of database schema and API contracts.
+    \item Review of backend, persistence and frontend architectures.
+    \item Detection and resolution of application integration problems.
+    \item Participation in revision, mock interview and project presentation.
+\end{itemize}
+
+\textbf{Work Done:} Worked on full stack application
+integration, database connection, request and response
+API structures, debugging, technical revision, mock interview
+and project demonstration.
+
+\textbf{Learning and Outcome:} Gained knowledge
+of full stack application architecture, system integration,
+debugging, technical communication and project development.
+
+\textbf{Application in LifeLink Project:} The learned
+knowledge was applied in developing \textbf{LifeLink -- Blood Bank \\& Donor Management System} using Java, Spring Boot,
+React.js and MySQL. The project integrated student management,
+hostel and room management, room allocation, maintenance,
+RESTful APIs, Spring Security, JWT authentication and
+role-based authorization in a single application.
+
+\section{Salesforce Developer Training (HSBC)}
+
+After completion of the Full Stack Java Development course,
+HSBC delivered an 11 days Salesforce Developer training
+programme for 66 hours. Each training day had three hours of
+classroom sessions and three hours of practical work on Salesforce
+Trailhead.
+
+The training programme was divided into two main modules that were Salesforce
+Fundamentals and UI Development and Development \& Process Automation.
+
+\begin{table}[H]
+\centering
+\caption{Salesforce Modules Studied in the Training Programme}
+\label{tab:salesforce_modules}
+\begin{tabular}{|p{1.45in}|p{2.45in}|p{1.70in}|}
+\hline
+\textbf{Module} &
+\textbf{Topics in Classroom} &
+\textbf{Practical Exercises} \\ \hline
+
+A. Salesforce Fundamentals \& UI Development &
+Objects, fields, relationships, profiles, permission sets,
+sharing rules, Lightning Web Components, page layouts,
+record types, reports, and dashboards &
+Trailhead practicals on data modeling, security, UI
+customization, and reporting. \\ \hline
+
+B. Development \& Process Automation &
+Apex classes, SOQL, DML, governor limits, bulkification,
+exception handling, Flows, triggers, testing, debugging,
+and asynchronous Apex &
+Trailhead practicals on Apex programming, automation,
+triggers, and test classes. \\ \hline
+
+\end{tabular}
+\end{table}
+
+\subsection{Week 9: Salesforce Basics and User Interface Design}
+\textbf{Training Sessions 01 – 06 | Dates: 03/08/2026 to 08/08/2026}
+
+\textbf{Task assigned:}
+\begin{itemize}
+    \item Learn about Salesforce objects, fields, records, and
+relationships.
+    \item Configure profiles, permission sets, and sharing rules.
+    \item Study page layouts, record types, Lightning pages,
+and Lightning Web Components.
+    \item Make reports and dashboards.
+    \item Do Salesforce Trailhead exercises.
+\end{itemize}
+
+\textbf{Work done:} Learnt about data modeling on Salesforce,
+objects, standard and custom objects, relationships, and Salesforce security.
+Learned how to customize the Salesforce user interface using page
+layouts, record types, Lightning pages, and Lightning Web Components.
+Done practice in making reports and configuring dashboards on
+Salesforce Trailhead.
+
+\textbf{Learning and Outcomes:} Gained knowledge on cloud CRM system,
+relational data modeling, access control, enterprise user interface design,
+and business reporting.
+
+\begin{figure}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+        \begin{tikzpicture}[
+            box/.style={
+                rectangle,
+                rounded corners=4pt,
+                draw=black!75,
+                line width=0.8pt,
+                fill=blue!6,
+                text width=3.2cm,
+                minimum width=4.0cm,
+                minimum height=2.5cm,
+                align=center,
+                font=\small
+            },
+            arrow/.style={
+                ->,
+                line width=1pt,
+                draw=black!75
+            }
+        ]
+
+            \node[box] (box1) at (0, 0)
+            {\textbf{Data Model}\\[6pt]
+            Objects, fields,\\relationships};
+
+            \node[box] (box2) at (4.35, 0)
+            {\textbf{Security}\\[6pt]
+            Profiles, permission\\sets, sharing rules};
+
+            \node[box] (box3) at (8.70, 0)
+            {\textbf{User Interface}\\[6pt]
+            Page layouts, record types,\\Lightning Web Components};
+
+            \node[box] (box4) at (13.05, 0)
+            {\textbf{Reporting}\\[6pt]
+            Reports and\\dashboards};
+
+            \draw[arrow] (box1.east) -- (box2.west);
+            \draw[arrow] (box2.east) -- (box3.west);
+            \draw[arrow] (box3.east) -- (box4.west);
+
+        \end{tikzpicture}%
+    }
+    \caption{Salesforce Data Modelling, Security,
+    Interface Development and Reporting}
+    \label{fig:sf_elements}
+\end{figure}
+
+\subsection{Week 10: Development \& Process Automation}
+\textbf{Training Days 07 -- 11 | Date: 10/08/2026 to 14/08/2026}
+
+\textbf{Task Assigned:}
+\begin{itemize}
+    \item Create Apex classes and methods.
+    \item Database operations via SOQL and DML.
+    \item Governor limits and bulkification.
+    \item Process automation with Flows and triggers.
+    \item Test classes, debug logs, and asynchronous Apex.
+\end{itemize}
+
+\textbf{Work Done:} Apex programming, SOQL, and DML.
+Governor limits, bulk data processing, and exception handling.
+Automating workflows using Salesforce Flow and Apex Triggers, and test classes,
+Queueable Apex, Batch Apex, Future methods, and Scheduled Apex.
+
+\textbf{Learning and Outcome:} Salesforce back-end development, restrictions of Salesforce resources,
+automation of business processes, bulk-safe programming, and application testing.
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.92\textwidth}{!}{%
+        \begin{tikzpicture}[
+            box/.style={
+                rectangle,
+                rounded corners=4pt,
+                draw=black!75,
+                line width=0.8pt,
+                fill=blue!6,
+                text width=3.1cm,
+                minimum width=3.35cm,
+                minimum height=2.5cm,
+                align=center,
+                font=\small,
+                anchor=center
+            },
+            arrow/.style={
+                ->,
+                line width=1pt,
+                draw=black!75
+            }
+        ]
+            \node[box] (box1) at (0, 0)
+            {\textbf{Trigger / Flow}\\[6pt]
+            Reacts to a\\change in record};
+
+            \node[box] (box2) at (4.45, 0)
+            {\textbf{Apex Class}\\[6pt]
+            Implements the\\business logic};
+
+            \node[box] (box3) at (8.90, 0)
+            {\textbf{SOQL Query}\\[6pt]
+            Fetches the\\required records};
+
+            \node[box] (box4) at (6.675, -3.4)
+            {\textbf{DML Statement}\\[6pt]
+            Insertion or update\\of records};
+
+            \node[box] (box5) at (2.225, -3.4)
+            {\textbf{Test Class}\\[6pt]
+            Validates application\\behaviour};
+
+            \draw[arrow] (box1.east) -- (box2.west);
+            \draw[arrow] (box2.east) -- (box3.west);
+            \draw[arrow] (box3.south) -- (8.90, -3.4)
+            -- (box4.east);
+            \draw[arrow] (box4.west) -- (box5.east);
+        \end{tikzpicture}%
+    }
+    \caption{An Example of an Apex Development and
+    Process Automation Workflow}
+    \label{fig:apex_automation}
+\end{figure}
+
+\subsection{Daily Training Procedure and Its Outcome}
+
+Three hours of classroom training per day combined
+with the three hours of Salesforce Trailhead activities
+yielded 33 hours of theory and 33 hours of practice.
+
+The training provided enhanced learning about CRM development for enterprises, Salesforce data modeling, platform security, customizing the user interface, Apex programming, process automation, and application testing.
+
+\section{AWS Cloud Computing and re/Start Training (Online)}
+
+The AWS Cloud Practitioner and re/Start training offered
+both theoretical and practical knowledge in cloud computing,
+Linux, networking, security, databases, and cloud infrastructure.
+
+The training involved online training, knowledge tests, laboratory
+work, and other practical infrastructure-related assignments.
+The Cloud Practitioner training provided basic knowledge,
+while re/Start laboratories helped reinforce these ideas.
+
+\subsection{Cloud Computing and AWS Global Infrastructure}
+
+\textbf{Assigned Task:}
+\begin{itemize}
+    \item Learn the basics and advantages of cloud computing.
+    \item Understand cloud services and cloud deployment models.
+    \item Learn about AWS Regions and Availability Zones.
+    \item Get acquainted with the AWS Well-Architected Framework.
+    \item Learn about cloud computing pricing, billing, and costs.
+\end{itemize}
+\section{AWS Cloud Computing and re/Start Training (Online)}
+
+The training on AWS Cloud Practitioner and AWS re/Start was a great combination of theoretical and practical experience in cloud computing, Linux administration, networking, security, databases management, and cloud infrastructure management.
+
+The course included online classes, knowledge assessments, labs with guidance from an instructor, and practical tasks to work with infrastructure. Cloud Practitioner classes were about establishing a basis of knowledge, while labs at AWS re/Start helped to apply this knowledge in practice.
+
+\subsection{Cloud Concepts and AWS Global Infrastructure}
+
+\textbf{Assigned Task:}
+\begin{itemize}
+    \item Cloud computing basics and advantages.
+    \item Cloud computing services and deployment models.
+    \item AWS Regions and Availability Zones.
+    \item AWS Well-Architected Framework.
+    \item Cloud computing costs, billing, and optimization.
+\end{itemize}
+
+\subsection{Cloud Security and Identity Management}
+
+\textbf{Task Given:}
+\begin{itemize}
+    \item Learn about the AWS shared responsibility model.
+    \item Learn about IAM users, groups, roles, and policies.
+    \item Learn about encryption, multi-factor authentication,
+        and least privilege access.
+    \item Learn about network and system hardening.
+    \item Learn about firewalls, malware protection, and monitoring.
+\end{itemize}
+
+\textbf{Work Performed:} Done exercises on AWS IAM, network hardening,
+system hardening, data protection, firewall security, malware protection,
+and monitoring of Amazon EC2 instances.
+
+\textbf{Learnings and Outcome:} Gained knowledge about cloud security,
+identity and access management, data protection, and secure infrastructure
+management.
+
+\subsection{Database Management and AWS Database Services}
+
+\textbf{Assignment Task:}
+\begin{itemize}
+    \item Execute relational database operations using SQL.
+    \item Construct databases and handle database entries.
+    \item Gain practice with conditional queries and SQL functions.
+    \item Get an insight into Amazon RDS and Amazon Aurora.
+    \item Learn about Amazon DynamoDB and NoSQL operations.
+    \item Set up application database connectivity.
+\end{itemize}
+
+\textbf{Work Done:} Learned SQL commands, data manipulation,
+conditional queries, SQL functions, and data structuring.
+Performed laboratory tasks relating to Amazon Aurora,
+Amazon DynamoDB, Amazon RDS configuration, and application
+database connectivity.
+
+\textbf{Learning and Outcomes:} Learnt about relational and
+NoSQL database management and managed database services.
+
+\subsection{Core AWS Services and Infrastructure Management}
+
+\textbf{Assigned Task:}
+\begin{itemize}
+    \item Learn about Amazon EC2 and virtualized computing.
+    \item Learn about Amazon S3 and object storage.
+    \item Learn about Amazon RDS and managed databases.
+    \item Learn about AWS Lambda and serverless computing.
+    \item Configure AWS CLI.
+    \item Learn about Amazon CloudWatch and AWS Systems Manager.
+\end{itemize}
+
+\textbf{Work Completed:} Learned about the core AWS compute, storage,
+database, networking, and serverless services. Configured AWS
+CLI and executed command line based infrastructure management
+tasks. Learnt about AWS Systems Manager and cloud resource
+monitoring.
+
+\textbf{Learned and Outcomes:} Practical skills on cloud resource
+provisioning, infrastructure management, automation, and monitoring.
+
+\subsection{Advanced Cloud Infrastructure Challenges}
+
+The advanced AWS re/Start laboratory challenges provided
+practical experience in integrating multiple AWS services
+for application hosting, infrastructure scalability,
+serverless automation, and network monitoring.
+
+\textbf{Work Done:}
+\begin{itemize}
+    \item Configured a LAMP-based web server using Amazon EC2
+    and AWS CLI scripts.
+
+    \item Prepared an Application Load Balancer, target group,
+    Amazon Machine Image (AMI), and launch template for
+    scalable infrastructure.
+
+    \item Created AWS Lambda functions and configured Python
+    dependency layers for database connectivity.
+
+    \item Established connectivity between AWS Lambda and
+    a relational database within an Amazon VPC.
+
+    \item Configured Amazon SNS topics and email subscriptions
+    for automated reporting.
+
+    \item Configured Amazon EventBridge scheduling for
+    automated Lambda execution.
+
+    \item Created VPC Flow Logs and stored network traffic
+    records in Amazon S3 for analysis.
+\end{itemize}
+
+\textbf{Learning and Outcome:} Gained practical knowledge
+of load balancing, infrastructure scalability, serverless
+computing, event-driven architecture, automated reporting,
+network monitoring, and cloud service integration.
+
+\subsection{Overview of AWS Training and Practical Exercises}
+
+\begin{longtable}{|p{1.40in}|p{2.60in}|p{1.60in}|}
+\caption{Overview of AWS Cloud Computing and re/Start Training Program}
+\label{tab:aws_syllabus} \\
+\hline
+\textbf{Training Area} &
+\textbf{Subjects and Practical Exercises} &
+\textbf{Learning Objective} \\ \hline
+\endfirsthead
+
+\hline
+\textbf{Training Area} &
+\textbf{Subjects and Practical Exercises} &
+\textbf{Learning Objective} \\ \hline
+\endhead
+
+Cloud Computing &
+Cloud computing, scalability, elasticity, service model,
+regions, availability zones, and well-architected framework &
+Cloud computing architecture. \\ \hline
+
+Linux Administration &
+Linux commands, users, groups, permissions, processes,
+services, logs, and bash scripts &
+Linux server administration. \\ \hline
+
+Cloud Networking &
+IP addresses, VPC, subnets, route tables, security groups,
+troubleshooting, &
+Cloud networking configuration. \\ \hline
+
+Cloud Security &
+IAM, MFA, encryption, least privilege, Shared Responsibility Model, &
+Secure infrastructure management. \\ \hline
+
+Compute and Storage &
+Amazon EC2, Amazon S3, AMIs, launch templates &
+Provisioning of cloud resources. \\ \hline
+
+Database Services &
+SQL, Amazon RDS, Amazon Aurora, DynamoDB &
+Cloud database management. \\ \hline
+
+Infrastructure Management &
+AWS CLI, AWS Systems Manager &
+Cloud administration and automation. \\ \hline
+
+Scalability &
+Application Load Balancer, target groups, launch templates &
+Scalable cloud architecture. \\ \hline
+
+Serverless Computing &
+Lambda, dependency layers,
+and database connectivity &
+Serverless app development. \\ \hline
+
+Automation and Notifications &
+SNS, EventBridge,
+and scheduled reporting &
+Event-driven process automation. \\ \hline
+
+Monitoring and Logging &
+CloudWatch, VPC Flow Logs,
+and S3 log storage &
+Infrastructure monitoring and analysis. \\ \hline
+
+Cloud Economics &
+Pricing, billing, resource utilization,
+and cost optimization &
+Cost-effective resource management. \\ \hline
+
+\end{longtable}
+
+\subsection{AWS Cloud Infrastructure Workflow}
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.95\textwidth}{!}{%
+        \begin{tikzpicture}[
+            box/.style={
+                rectangle,
+                rounded corners=4pt,
+                draw=black!75,
+                line width=0.8pt,
+                fill=blue!6,
+                text width=3.1cm,
+                minimum height=1.6cm,
+                align=center,
+                font=\small\bfseries
+            },
+            arrow/.style={
+                ->,
+                line width=1pt,
+                draw=black!75
+            }
+        ]
+
+            \node[box] (step1) at (0,0)
+            {Cloud Fundamentals};
+
+            \node[box] (step2) at (4.5,0)
+            {Linux Administration};
+
+            \node[box] (step3) at (9,0)
+            {Networking and Security};
+
+            \node[box] (step4) at (9,-2.8)
+            {AWS Services Configuration};
+
+            \node[box] (step5) at (4.5,-2.8)
+            {Automation and Monitoring};
+
+            \node[box] (step6) at (0,-2.8)
+            {Practical Cloud Infrastructure};
+
+            \draw[arrow] (step1.east) -- (step2.west);
+            \draw[arrow] (step2.east) -- (step3.west);
+            \draw[arrow] (step3.south) -- (step4.north);
+            \draw[arrow] (step4.west) -- (step5.east);
+            \draw[arrow] (step5.west) -- (step6.east);
+
+        \end{tikzpicture}%
+    }
+    \caption{AWS Cloud Computing and re/Start Learning Workflow}
+    \label{fig:aws_training_workflow}
+\end{figure}
+
+\subsection{Usage in LifeLink Project}
+
+The AWS training helped acquire skills that can be applied when
+deploying \textbf{LifeLink -- Blood Bank \\& Donor Management System} in the cloud.
+
+\begin{itemize}
+    \item Amazon EC2 for hosting the Spring Boot backend.
+    \item Amazon RDS for database management services.
+    \item Amazon S3 for document and file storage.
+    \item Amazon VPC and security groups for cloud networking.
+    \item AWS IAM for access control in cloud resources.
+    \item Amazon CloudWatch for monitoring application and infrastructure.
+    \item Application Load Balancer and Auto Scaling for scaling.
+\end{itemize}
+
+These services are potential cloud deployment solutions
+for LifeLink but not implemented yet.
+
+\subsection{Learnings}
+
+The training program on AWS Cloud Practitioner and AWS re/Start
+has enriched my cloud architecture, Linux administration,
+networking, security, database services, automation, and monitoring skills.
+
+The hands-on labs helped get some practical experience in
+configuration, management, and troubleshooting cloud resources.
+
+% =========================================================
+% CHAPTER 6: Project: LifeLink -- Blood Bank \\& Donor Management System
+% =========================================================
+
+\begingroup
+\titleformat{\chapter}{\normalfont\bfseries\raggedright\fontsize{16}{20}\selectfont}{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\chapter{Project: LifeLink -- Blood Bank \& Donor Management System}
+\endgroup
+
+\section{Project Title and Overview}
+\textbf{Project title:} LifeLink -- Blood Bank \& Donor Management System.
+
+LifeLink is an enterprise-grade, cloud-native full stack web application engineered to modernize and automate clinical blood banking operations, voluntary donor recruitment, and hospital transfusion supply chain logistics. Blood transfusion services represent a mission-critical component of modern healthcare, where timely availability of screened, component-separated blood units directly impacts patient survival in acute trauma, surgical oncology, obstetrics, and chronic hematological disorders such as thalassemia and sickle-cell anemia.
+
+Conventional blood bank administrations frequently suffer from fragmented voluntary donor registries, manual paper-based requisition and cross-matching logs, lack of real-time multi-hospital inventory visibility, and high risk of unit wastage due to unmonitored cold-chain expiration periods (typically 35 to 42 days for CPDA-1/SAGM packed red blood cells and only 5 days for agitated platelet concentrates). LifeLink addresses these operational vulnerabilities by providing an integrated, secure, and reactive platform connecting three vital healthcare stakeholder tiers:
+\begin{enumerate}
+    \item \textbf{Voluntary Blood Donors:} Individuals who can register, view verified clinical eligibility countdowns (enforcing mandatory 90-day cooldown intervals between whole blood donations), locate authorized collection centers, book appointment slots, and access digital donation records.
+    \item \textbf{Accredited Recipient Hospitals:} Clinical facilities and emergency triage centers that can submit prioritized multi-unit blood requisitions with urgency classifications (\texttt{LOW}, \texttt{MEDIUM}, \texttt{HIGH}, and emergency \texttt{CRITICAL}), monitor live unit allocation statuses, and track fulfillment in real time.
+    \item \textbf{Central Blood Bank Administrators \& Lab Technicians:} Clinical supervisors who oversee real-time inventory levels across all eight standard ABO/Rh blood groups ($\text{A}^+$, $\text{A}^-$, $\text{B}^+$, $\text{B}^-$, $\text{AB}^+$, $\text{AB}^-$, $\text{O}^+$, $\text{O}^-$), conduct mandatory serological testing (screening for HIV, Hepatitis B/C, Syphilis, and Malaria), manage component release from quarantine, process hospital request fulfillment with reservation locking, and configure critical minimum stock threshold alerts.
+\end{enumerate}
+
+The application architecture follows a decoupled, cloud-native client-server paradigm. The user interface is built as a responsive Single Page Application (SPA) using React 18 and Vite styled with modern Tailwind CSS and Lucide medical iconography. The backend is powered by a high-throughput REST API developed with Java 21 LTS and Spring Boot 3.4.1, implementing stateless JSON Web Token (JWT) authentication, declarative transaction management, and an enterprise service-repository pattern. Persistent application data is managed by a cloud-hosted PostgreSQL 18.7 relational database with indexed constraints and foreign key referential integrity.
+
+\subsection{Project Objectives}
+The primary technical and operational objectives of the LifeLink project include:
+\begin{itemize}
+    \item \textbf{Centralized Donor Management:} Establish an automated registry for voluntary blood donors, tracking demographic profiles, blood group classifications, contact records, and automated donation interval eligibility.
+    \item \textbf{Real-Time Multi-Hospital Inventory Governance:} Provide real-time visibility into blood component stock levels categorized by ABO and Rhesus antigen types, avoiding shortages and excess stock spoilage.
+    \item \textbf{Priority-Based Clinical Requisition Workflow:} Implement a digital requisition pipeline allowing accredited healthcare providers to submit routine and emergency blood requests with automated reservation locking to prevent race conditions and double-issuance.
+    \item \textbf{Laboratory Quality Assurance and Cold-Chain Tracking:} Enforce quarantine protocols where newly collected blood units remain quarantined until serological screening and component separation are formally validated by authorized laboratory personnel.
+    \item \textbf{Multi-Tier Role-Based Security:} Implement stateless token-based authentication (JWT) with cryptographic signing, BCrypt password hashing (cost factor 12), and role-based access control (\texttt{ROLE\_ADMIN}, \texttt{ROLE\_DONOR}, \texttt{ROLE\_HOSPITAL}).
+    \item \textbf{Dynamic Thresholds and Automated Inventory Alerts:} Configure minimum and critical stock thresholds per blood group with automated visual warnings on the administrative dashboard.
+    \item \textbf{Production Cloud Deployment and High Availability:} Containerize the Spring Boot backend with Docker on Render and host the React frontend on Vercel's global Edge Network with managed PostgreSQL cloud persistence.
+\end{itemize}
+
+\subsection{Application Modules}
+LifeLink is architected as a set of cohesive, loosely coupled functional modules detailed in Table~\ref{tab:lifelink_app_modules}.
+
+\begin{table}[H]
+\centering
+\caption{LifeLink application functional modules}
+\label{tab:lifelink_app_modules}
+\begin{tabular}{|p{1.70in}|p{4.10in}|}
+\hline
+\textbf{Module} & \textbf{Functional Scope \& Responsibility} \\ \hline
+Authentication \& Identity & User registration, credential authentication, stateless JWT issuance, token rotation, and BCrypt encrypted credential storage. \\ \hline
+Donor Management & Clinical profile creation, ABO/Rh assignment, eligibility interval tracking (90-day cooldown), and appointment slot scheduling. \\ \hline
+Hospital Requisitions & Multi-unit blood requests by accredited healthcare facilities, urgency rating assignment (\texttt{LOW}, \texttt{MEDIUM}, \texttt{HIGH}, \texttt{CRITICAL}), and status tracking. \\ \hline
+Inventory \& Cold Chain & Unit registration, barcode assignment, collection/expiration timestamps, storage location monitoring, and batch management. \\ \hline
+Laboratory Testing & Quarantine-to-release workflow, serological screening results documentation, and infectious disease exclusion validation. \\ \hline
+Reservation \& Dispatch & Temporary reservation locks on available inventory units during hospital request processing and final unit issuance logs. \\ \hline
+Executive Dashboard & Real-time KPI visualization, live inventory gauges by blood group, critical stock alerts, and recent clinical activity audit logs. \\ \hline
+Threshold Management & Dynamic minimum safety thresholds per blood type and automated alert triggers when stock depletes below safety limits. \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Backend Component Architecture}
+The Spring Boot backend adopts a clean layered enterprise architecture, segregating web presentation, security filtering, business orchestration, and persistence logic as summarized in Table~\ref{tab:lifelink_backend_components}.
+
+\begin{table}[H]
+\centering
+\caption{Backend architectural components and responsibilities}
+\label{tab:lifelink_backend_components}
+\begin{tabular}{|p{2.00in}|p{3.80in}|}
+\hline
+\textbf{Component Layer} & \textbf{Architectural Responsibility} \\ \hline
+\texttt{AuthController} & Exposes endpoints for donor/hospital registration, authentication, token refresh, and profile retrieval. \\ \hline
+\texttt{BloodRequestController} & Handles hospital requisition submissions, cancellation, prioritization, and administrative status transitions. \\ \hline
+\texttt{BloodUnitController} & Manages blood unit intake, laboratory testing status updates, component tagging, and inventory queries. \\ \hline
+\texttt{DonorController} & Manages donor medical profiles, eligibility calculations, and appointment booking endpoints. \\ \hline
+\texttt{HospitalController} & Exposes endpoints for hospital accreditation, license verification, and facility profile management. \\ \hline
+\texttt{InventoryController} & Computes aggregated inventory summaries, threshold compliance, and shortage warnings. \\ \hline
+\texttt{JwtAuthenticationFilter} & Intercepts HTTP requests, validates \texttt{Authorization: Bearer} tokens, and establishes Spring Security context. \\ \hline
+\texttt{SecurityConfig} & Configures stateless session management, CORS policies, CSRF disabling for REST, and role-based route matchers. \\ \hline
+Service Layer & Encapsulates transactional business logic, race-condition prevention, and cross-entity validations. \\ \hline
+Repository Layer & Spring Data JPA interfaces executing optimized JPQL and indexed native queries against PostgreSQL. \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Functional and Non-Functional Requirements}
+
+\subsection{Functional Requirements}
+The functional capabilities implemented in LifeLink are cataloged in Table~\ref{tab:lifelink_functional_reqs}.
+
+\begin{table}[H]
+\centering
+\caption{LifeLink functional requirements}
+\label{tab:lifelink_functional_reqs}
+\begin{tabular}{|p{0.85in}|p{4.95in}|}
+\hline
+\textbf{ID} & \textbf{Requirement Specification} \\ \hline
+FR-01 & The system shall support secure registration and authentication for Donors, Hospitals, and Administrators with BCrypt password hashing. \\ \hline
+FR-02 & The system shall issue signed, stateless JWT access tokens upon valid credential presentation and enforce token expiration. \\ \hline
+FR-03 & The system shall enforce role-based access control (\texttt{ROLE\_ADMIN}, \texttt{ROLE\_DONOR}, \texttt{ROLE\_HOSPITAL}) on all secured API routes. \\ \hline
+FR-04 & The system shall allow voluntary donors to create and maintain their demographic profiles, blood group, contact info, and medical disclosures. \\ \hline
+FR-05 & The system shall automatically compute donor donation eligibility based on the standard 90-day cooldown interval from their last donation. \\ \hline
+FR-06 & The system shall allow donors to schedule donation appointments at designated blood collection centers. \\ \hline
+FR-07 & The system shall enable verified hospitals to submit blood requisitions specifying blood group, quantity, required date, and urgency. \\ \hline
+FR-08 & The system shall provide an administrative approval and allocation workflow to fulfill hospital requests from verified inventory. \\ \hline
+FR-09 & The system shall place a temporary reservation lock on specific blood units during request fulfillment to prevent double-allocation. \\ \hline
+FR-10 & The system shall track the complete lifecycle of each blood unit: \texttt{QUARANTINE}, \texttt{TESTED}, \texttt{AVAILABLE}, \texttt{RESERVED}, \texttt{ISSUED}, and \texttt{EXPIRED}. \\ \hline
+FR-11 & The system shall aggregate and display real-time inventory counts for all 8 blood groups ($\text{A}^\pm$, $\text{B}^\pm$, $\text{AB}^\pm$, $\text{O}^\pm$) on the admin dashboard. \\ \hline
+FR-12 & The system shall trigger visual warnings and alerts whenever available stock for any blood group drops below configured threshold levels. \\ \hline
+FR-13 & The system shall maintain an immutable audit trail of unit status changes, hospital issuances, and administrative overrides. \\ \hline
+FR-14 & The system shall expose a fully documented, RESTful API structure adhering to standard HTTP status codes and error payloads. \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Non-Functional Requirements}
+To guarantee enterprise reliability and healthcare compliance, LifeLink adheres to the rigorous non-functional parameters outlined in Table~\ref{tab:lifelink_non_functional_reqs}.
+
+\begin{table}[H]
+\centering
+\caption{LifeLink non-functional requirements}
+\label{tab:lifelink_non_functional_reqs}
+\begin{tabular}{|p{1.45in}|p{4.35in}|}
+\hline
+\textbf{Quality Attribute} & \textbf{Design Specification \& Standard} \\ \hline
+Security & All data transmission is encrypted over HTTPS with TLS 1.3. Passwords hashed using BCrypt (strength 12). JWT tokens signed with HMAC-SHA256. Cross-Origin Resource Sharing (CORS) restricted to authorized origins. \\ \hline
+Data Integrity & Relational foreign keys and ACID transactional boundaries prevent inventory race conditions, double-booking of units, and orphaned medical records. \\ \hline
+Performance & API endpoints respond with sub-second latencies ($<250$\,ms for standard inventory queries) under concurrent operational workloads. \\ \hline
+Availability & Cloud infrastructure targets 99.9\% uptime utilizing Render container restarts and Vercel edge content delivery networks. \\ \hline
+Usability & Responsive, mobile-first medical dashboard interface designed with WCAG 2.1 accessible color contrasts, intuitive data cards, and single-click demo authentication. \\ \hline
+Scalability & Stateless REST backend architecture enables horizontal container scaling without sticky-session dependencies; database connection pooling managed via HikariCP. \\ \hline
+Maintainability & Clean separation of concerns following Domain-Driven Design (DDD) principles: clean split between React presentation, Spring Boot business logic, and PostgreSQL persistence. \\ \hline
+\end{tabular}
+\end{table}
+
+\section{System Architecture and Technical Design}
+LifeLink implements a three-tier, cloud-native decoupled architecture consisting of a client presentation layer, a containerized application logic layer, and a cloud-managed persistence layer. Figure~\ref{fig:lifelink_high_level_arch} illustrates the logical architecture of the LifeLink ecosystem.
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.92\textwidth}{!}{%
+        \begin{tikzpicture}[
+            box/.style={
+                rectangle,
+                rounded corners=6pt,
+                draw=black!75,
+                line width=0.9pt,
+                text width=8.2cm,
+                align=center,
+                inner sep=8pt,
+                font=\small
+            },
+            subbox/.style={
+                rectangle,
+                rounded corners=6pt,
+                draw=black!75,
+                line width=0.9pt,
+                text width=5.6cm,
+                align=center,
+                inner sep=8pt,
+                font=\small
+            },
+            arrow/.style={
+                ->,
+                line width=1pt,
+                draw=black!75
+            }
+        ]
+            \node[box, fill=red!8] (frontend) at (0, 0) {%
+                \textbf{Presentation Layer (React 18 SPA on Vercel)}\\[4pt]
+                Donor Portal \quad$|$\quad Hospital Requisitions \quad$|$\quad Admin Inventory Dashboard
+            };
+
+            \node[box, fill=blue!8] (backend) at (0, -2.40) {%
+                \textbf{Application Layer (Spring Boot 3.4.1 on Render)}\\[4pt]
+                REST Controllers $\rightarrow$ Domain Services $\rightarrow$ JPA Repositories
+            };
+
+            \node[subbox, fill=orange!10] (security) at (-3.40, -5.20) {%
+                \textbf{Security \& Identity}\\[4pt]
+                Stateless JWT Auth $|$ BCrypt 12\\[2pt]
+                Role-Based Access Control (\texttt{RBAC})
+            };
+
+            \node[subbox, fill=green!8] (business) at (3.40, -5.20) {%
+                \textbf{Clinical Business Logic}\\[4pt]
+                Inventory Allocation $|$ Cooldown Checks\\[2pt]
+                Quarantine Release $|$ Reservation Locks
+            };
+
+            \node[box, fill=purple!8] (db) at (0, -8.00) {%
+                \textbf{Persistence Layer (Managed PostgreSQL 18.7)}\\[4pt]
+                18 Relational Tables $|$ ACID Transactions $|$ HikariCP Pool
+            };
+
+            \draw[arrow] (frontend.south) -- (backend.north);
+            \draw[arrow] (backend.south) -- (security.north);
+            \draw[arrow] (backend.south) -- (business.north);
+            \draw[arrow] (business.south) -- (db.north);
+            \draw[arrow] (security.south) -- (db.north);
+        \end{tikzpicture}%
+    }
+    \caption{High-level multi-tier architecture of LifeLink}
+    \label{fig:lifelink_high_level_arch}
+\end{figure}
+
+\subsection{End-to-End Request -- Response Workflow}
+Figure~\ref{fig:lifelink_req_res_workflow} models the operational request-response lifecycle across the frontend, gateway security, business services, and database.
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.95\textwidth}{!}{%
+        \begin{tikzpicture}[
+            box/.style={
+                rectangle,
+                rounded corners=5pt,
+                draw=black!75,
+                line width=0.85pt,
+                fill=red!5,
+                text width=3.3cm,
+                align=center,
+                inner sep=7pt,
+                font=\small
+            },
+            arrow/.style={
+                ->,
+                line width=1pt,
+                draw=black!75
+            }
+        ]
+            \node[box] (step1) at (0, 0) {\textbf{1. User Action}\\[4pt]User submits blood request or donor booking on React UI};
+
+            \node[box] (step2) at (4.3, 0) {\textbf{2. Axios Client}\\[4pt]Interceptors inject Bearer JWT \& send HTTPS request};
+
+            \node[box] (step3) at (8.6, 0) {\textbf{3. Security Filter}\\[4pt]\texttt{JwtAuthFilter} verifies signature \& extracts user role};
+
+            \node[box] (step4) at (12.9, 0) {\textbf{4. REST Controller}\\[4pt]Controller validates payload \& delegates to service};
+
+            \node[box] (step5) at (12.9, -3.3) {\textbf{5. Domain Service}\\[4pt]Executes transactional logic \& inventory checks};
+
+            \node[box] (step6) at (8.6, -3.3) {\textbf{6. JPA / Database}\\[4pt]Queries or commits updates to PostgreSQL tables};
+
+            \node[box] (step7) at (4.3, -3.3) {\textbf{7. JSON Response}\\[4pt]Backend builds typed DTO with HTTP status 200/201};
+
+            \node[box] (step8) at (0, -3.3) {\textbf{8. UI Re-render}\\[4pt]React updates dashboard state \& shows confirmation};
+
+            \draw[arrow] (step1.east) -- (step2.west);
+            \draw[arrow] (step2.east) -- (step3.west);
+            \draw[arrow] (step3.east) -- (step4.west);
+            \draw[arrow] (step4.south) -- (step5.north);
+            \draw[arrow] (step5.west) -- (step6.east);
+            \draw[arrow] (step6.west) -- (step7.east);
+            \draw[arrow] (step7.west) -- (step8.east);
+        \end{tikzpicture}%
+    }
+    \caption{LifeLink end-to-end operational request -- response workflow}
+    \label{fig:lifelink_req_res_workflow}
+\end{figure}
+
+The stepwise execution sequence proceeds as follows:
+\begin{enumerate}
+    \item \textbf{User Interaction:} An authenticated actor (Donor, Hospital Coordinator, or Admin) triggers an action on the React UI.
+    \item \textbf{HTTP Transmission:} The Axios HTTP client attaches the JWT token into the \texttt{Authorization: Bearer <token>} header and transmits the payload over TLS to the backend API base URL (\texttt{/api/v1/}).
+    \item \textbf{Authentication \& Authorization Filter:} The \texttt{JwtAuthenticationFilter} extracts the claims, validates token authenticity using HMAC-SHA256, verifies expiration, and populates the \texttt{SecurityContextHolder}.
+    \item \textbf{Endpoint Routing:} The matched Spring MVC \texttt{@RestController} validates incoming DTO constraints (\texttt{@Valid}, \texttt{@NotNull}, \texttt{@Min}).
+    \item \textbf{Transactional Business Logic:} The service layer enforces clinical constraints (e.g., verifying 90-day donor cooldown or locking units during allocation).
+    \item \textbf{Data Persistence:} Spring Data JPA executes prepared SQL statements through HikariCP against the PostgreSQL database within an active transaction.
+    \item \textbf{Response Serialization:} Jackson serializes the domain response DTO into clean JSON and returns the appropriate HTTP status code.
+    \item \textbf{State Synchronization:} React state hooks receive the response and update the user interface dynamically without full-page reloads.
+\end{enumerate}
+
+\subsection{REST API Specifications and Payloads}
+The backend exposes cleanly versioned RESTful endpoints rooted under \texttt{/api/v1/}. A representative secured authentication and request lifecycle is demonstrated below:
+
+\noindent\textbf{1. User Authentication Request:}
+\begin{verbatim}
+POST /api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "hospital@lifelink.org",
+  "password": "HospitalPassword123!"
+}
+\end{verbatim}
+
+\noindent\textbf{2. Authentication Response with JWT Bearer Token:}
+\begin{verbatim}
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJob3NwaXRhbEBsaWZlbGluay5vcmci...",
+  "type": "Bearer",
+  "role": "ROLE_HOSPITAL",
+  "email": "hospital@lifelink.org",
+  "name": "Apollo Memorial Hospital",
+  "expiresIn": 86400000
+}
+\end{verbatim}
+
+\noindent\textbf{3. Hospital Blood Requisition Submission:}
+\begin{verbatim}
+POST /api/v1/requests
+Authorization: Bearer <JWT_TOKEN>
+Content-Type: application/json
+
+{
+  "bloodGroup": "O_POSITIVE",
+  "unitsRequested": 4,
+  "urgency": "CRITICAL",
+  "requiredByDate": "2026-12-01T14:00:00Z",
+  "clinicalNotes": "Emergency trauma resuscitation in ICU"
+}
+\end{verbatim}
+
+\noindent\textbf{4. Real-Time Inventory Summary Endpoint:}
+\begin{verbatim}
+GET /api/v1/inventory/summary
+Authorization: Bearer <JWT_TOKEN>
+
+HTTP/1.1 200 OK
+[
+  { "bloodGroup": "A_POSITIVE",  "availableUnits": 24, "status": "SAFE" },
+  { "bloodGroup": "O_NEGATIVE",  "availableUnits":  3, "status": "CRITICAL" },
+  { "bloodGroup": "B_POSITIVE",  "availableUnits": 18, "status": "SAFE" },
+  { "bloodGroup": "AB_NEGATIVE", "availableUnits":  2, "status": "WARNING" }
+]
+\end{verbatim}
+
+\section{Database Design and Relational Data Flow}
+LifeLink utilizes PostgreSQL as its enterprise-grade relational database management system. The database architecture is normalized to Third Normal Form (3NF) to eliminate redundant storage, ensure referential integrity, and accelerate analytical aggregation.
+
+\begin{table}[H]
+\centering
+\caption{Core relational database entities in LifeLink}
+\label{tab:lifelink_entities}
+\begin{tabular}{|p{1.60in}|p{4.20in}|}
+\hline
+\textbf{Entity Name} & \textbf{Attributes, Keys \& Clinical Purpose} \\ \hline
+\texttt{app\_user} & \texttt{id} (PK), \texttt{email} (Unique), \texttt{password\_hash}, \texttt{role} (\texttt{ADMIN}, \texttt{DONOR}, \texttt{HOSPITAL}), \texttt{enabled}, \texttt{created\_at}. Base account authentication entity. \\ \hline
+\texttt{donor\_profile} & \texttt{id} (PK), \texttt{user\_id} (FK), \texttt{full\_name}, \texttt{blood\_group}, \texttt{dob}, \texttt{gender}, \texttt{phone}, \texttt{address}, \texttt{last\_donation\_date}, \texttt{eligibility\_status}. \\ \hline
+\texttt{hospital\_profile} & \texttt{id} (PK), \texttt{user\_id} (FK), \texttt{hospital\_name}, \texttt{license\_number}, \texttt{contact\_person}, \texttt{phone}, \texttt{address}, \texttt{verified}. \\ \hline
+\texttt{blood\_unit} & \texttt{id} (PK), \texttt{unit\_barcode} (Unique), \texttt{blood\_group}, \texttt{volume\_ml}, \texttt{collection\_date}, \texttt{expiry\_date}, \texttt{status} (\texttt{QUARANTINE}, \texttt{TESTED}, \texttt{AVAILABLE}, \texttt{RESERVED}, \texttt{ISSUED}, \texttt{EXPIRED}), \texttt{storage\_location}. \\ \hline
+\texttt{blood\_request} & \texttt{id} (PK), \texttt{hospital\_id} (FK), \texttt{blood\_group}, \texttt{units\_requested}, \texttt{urgency} (\texttt{LOW}, \texttt{MEDIUM}, \texttt{HIGH}, \texttt{CRITICAL}), \texttt{status} (\texttt{PENDING}, \texttt{APPROVED}, \texttt{PARTIAL}, \texttt{FULFILLED}, \texttt{REJECTED}), \texttt{request\_date}. \\ \hline
+\texttt{blood\_reservation} & \texttt{id} (PK), \texttt{request\_id} (FK), \texttt{unit\_id} (FK), \texttt{reserved\_at}, \texttt{expires\_at}. Prevents race conditions during multi-unit allocations. \\ \hline
+\texttt{blood\_issue} & \texttt{id} (PK), \texttt{request\_id} (FK), \texttt{unit\_id} (FK), \texttt{issued\_by\_user\_id} (FK), \texttt{issued\_at}, \texttt{recipient\_patient\_id}. Final dispatch verification log. \\ \hline
+\texttt{stock\_threshold} & \texttt{id} (PK), \texttt{blood\_group} (Unique), \texttt{min\_safe\_units}, \texttt{critical\_units}. Powers real-time inventory alert thresholds. \\ \hline
+\texttt{audit\_log} & \texttt{id} (PK), \texttt{user\_id} (FK), \texttt{action}, \texttt{entity\_name}, \texttt{entity\_id}, \texttt{timestamp}, \texttt{ip\_address}. Regulatory compliance and traceability. \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Relational Data Flow of Core Operations}
+Table~\ref{tab:lifelink_data_flow} traces the interaction across UI screens, REST controllers, transactional services, and relational persistence tables for common clinical scenarios.
+
+\begin{table}[H]
+\centering
+\caption{Data flow of core LifeLink clinical operations}
+\label{tab:lifelink_data_flow}
+\begin{tabular}{|p{1.75in}|p{4.05in}|}
+\hline
+\textbf{Clinical Scenario} & \textbf{End-to-End Operational Data Flow} \\ \hline
+Donor Registration & Donor submits form $\rightarrow$ \texttt{AuthController} $\rightarrow$ \texttt{AuthService} (BCrypt hash) $\rightarrow$ Inserts \texttt{app\_user} \& \texttt{donor\_profile} in single transaction $\rightarrow$ JWT issued. \\ \hline
+Appointment Booking & Donor selects date $\rightarrow$ \texttt{DonorService} validates cooldown ($\Delta t \ge 90$\,days from \texttt{last\_donation\_date}) $\rightarrow$ Records appointment in PostgreSQL $\rightarrow$ Confirmation returned. \\ \hline
+Unit Collection \& Screening & Lab logs intake $\rightarrow$ Inserts \texttt{blood\_unit} with \texttt{status = QUARANTINE} $\rightarrow$ Serological test negative $\rightarrow$ Transitions status to \texttt{AVAILABLE} $\rightarrow$ Expiration date set ($+35$\,days). \\ \hline
+Hospital Requisition & Hospital creates request $\rightarrow$ \texttt{BloodRequestService} validates hospital license $\rightarrow$ Inserts \texttt{blood\_request} with priority $\rightarrow$ Broadcasts alert to Admin. \\ \hline
+Request Allocation & Admin reviews request $\rightarrow$ \texttt{BloodRequestService} queries matching \texttt{AVAILABLE} units $\rightarrow$ Sets \texttt{RESERVED} with \texttt{blood\_reservation} lock $\rightarrow$ Dispatches units $\rightarrow$ Status \texttt{ISSUED}. \\ \hline
+Inventory Dashboard & Admin opens dashboard $\rightarrow$ \texttt{InventoryService} performs \texttt{COUNT(unit)} grouped by \texttt{blood\_group} where \texttt{status = 'AVAILABLE'} $\rightarrow$ Compares to \texttt{stock\_threshold} $\rightarrow$ JSON payload. \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Cloud Deployment and Infrastructure}
+To achieve high availability, geographic accessibility, and professional deployment standards, LifeLink has been fully deployed on modern production cloud platforms:
+\begin{itemize}
+    \item \textbf{Frontend Production Hosting (Vercel):} The React 18 Single Page Application is hosted on Vercel's global edge network, delivering instant static asset caching, HTTP/2 multiplexing, automatic SSL/TLS certificate renewal, and optimized client routing.
+    \begin{center}
+        \textbf{Live Frontend URL:} \url{https://lifelink-eta-ten.vercel.app/}
+    \end{center}
+    \item \textbf{Backend Containerized Hosting (Render):} The Spring Boot 3.4.1 backend is containerized via a multi-stage Docker build utilizing Eclipse Temurin OpenJDK 21 JRE, running as an isolated Linux container on Render with automated health checks and environment variable isolation.
+    \begin{center}
+        \textbf{Live Backend API URL:} \url{https://lifelink-backend-t4v2.onrender.com}
+    \end{center}
+    \item \textbf{Relational Database Service (Managed PostgreSQL):} A managed PostgreSQL 18.7 database hosted in the cloud powers data persistence, configured with SSL-enforced connections (\texttt{sslmode=require}) and monitored connection pools.
+    \item \textbf{CORS and Preflight Configuration:} The backend security layer explicitly authorizes cross-origin requests from the Vercel production origin, ensuring full compatibility for all HTTP methods (\texttt{GET}, \texttt{POST}, \texttt{PUT}, \texttt{DELETE}, \texttt{OPTIONS}) with credential support.
+\end{itemize}
+
+\section{Screenshots and Live Output Demonstrations}
+The following figures showcase live user interface screenshots captured directly from the working production deployment of LifeLink (\url{https://lifelink-eta-ten.vercel.app/}). The interface highlights modern clinical usability, responsive layout design, accessible color contrasts, and real-time dashboard telemetry.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth, height=0.36\textheight, keepaspectratio]{lifelink_landing.png}
+    \caption{LifeLink Public Landing Page}
+    \label{fig:lifelink_landing}
+\end{figure}
+\noindent\textbf{Description:} The responsive public landing page of LifeLink, featuring the primary clinical mission statement, quick navigation links, impact statistics, and dedicated call-to-action portals for voluntary donors and accredited healthcare institutions.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth, height=0.36\textheight, keepaspectratio]{lifelink_login.png}
+    \caption{Secure Role-Based Authentication Portal}
+    \label{fig:lifelink_login}
+\end{figure}
+\noindent\textbf{Description:} The central authentication screen enforcing JWT credential validation. Features quick-demo role selection buttons allowing immediate evaluation across Administrator, Donor, and Hospital access levels.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth, height=0.36\textheight, keepaspectratio]{lifelink_admin_dashboard.png}
+    \caption{Central Blood Bank Administrator Dashboard}
+    \label{fig:lifelink_admin_dashboard}
+\end{figure}
+\noindent\textbf{Description:} The central administrative management console, displaying live inventory telemetry across all eight ABO/Rh blood groups, urgent hospital requests requiring attention, minimum stock threshold warnings, and system metrics.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth, height=0.36\textheight, keepaspectratio]{lifelink_donor_dashboard.png}
+    \caption{Voluntary Donor Self-Service Dashboard}
+    \label{fig:lifelink_donor_dashboard}
+\end{figure}
+\noindent\textbf{Description:} The donor personal portal, displaying the donor's certified blood group, donation eligibility cooldown timer, historical donation records, and integrated slot booking for upcoming donation drives.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth, height=0.36\textheight, keepaspectratio]{lifelink_hospital_dashboard.png}
+    \caption{Accredited Hospital Requisition Dashboard}
+    \label{fig:lifelink_hospital_dashboard}
+\end{figure}
+\noindent\textbf{Description:} The hospital requisition interface, enabling clinical coordinators to submit emergency blood requisitions, monitor unit reservation allocations in real time, and confirm delivery acknowledgments.
+
+\section{Testing and Verification}
+The LifeLink application was subjected to extensive functional, security, and integration testing across both local development environments and the deployed cloud infrastructure. Table~\ref{tab:lifelink_functional_validation} details the primary verification scenarios executed against the live system.
+
+\begin{table}[H]
+\centering
+\caption{Production functional validation test matrix}
+\label{tab:lifelink_functional_validation}
+\begin{tabular}{|p{0.70in}|p{3.65in}|p{1.45in}|}
+\hline
+\textbf{Test ID} & \textbf{Verification Scenario \& Operational Scope} & \textbf{Verification Status} \\ \hline
+TC01 & User registration with role designation & Verified in Production \\ \hline
+TC02 & Secure login and cryptographic JWT token issuance & Verified in Production \\ \hline
+TC03 & Role-based endpoint authorization & Verified in Production \\ \hline
+TC04 & Unauthorized access rejection with HTTP 401/403 & Verified in Production \\ \hline
+TC05 & Donor profile setup and blood group registration & Verified in Production \\ \hline
+TC06 & Automated 90-day donor cooldown eligibility rule & Verified in Production \\ \hline
+TC07 & Donation appointment booking and confirmation & Verified in Production \\ \hline
+TC08 & Hospital profile verification and accreditation & Verified in Production \\ \hline
+TC09 & Hospital blood requisition with urgency prioritization & Verified in Production \\ \hline
+TC10 & Administrative blood unit intake and quarantine tagging & Verified in Production \\ \hline
+TC11 & Serological testing status transition to available & Verified in Production \\ \hline
+TC12 & Inventory unit reservation lock and allocation & Verified in Production \\ \hline
+TC13 & Real-time stock aggregation across all 8 blood groups & Verified in Production \\ \hline
+TC14 & CORS preflight handling and Vercel-Render integration & Verified in Production \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Individual Contribution to the Project}
+My principal contributions toward the design, development, deployment, and verification of the LifeLink project encompassed:
+\begin{itemize}
+    \item \textbf{Requirements Engineering:} Formulating clinical workflows, user personas, regulatory constraints (90-day donor cooldown, blood unit expiration windows), and non-functional specifications.
+    \item \textbf{Backend Architecture \& API Development:} Designing and implementing the layered Spring Boot 3.4.1 architecture, REST controllers, DTOs, and transaction-managed business services.
+    \item \textbf{Database Modeling:} Designing the Third Normal Form (3NF) relational database schema in PostgreSQL, establishing foreign key cascades, unique constraints, and optimized indices.
+    \item \textbf{Security Engineering:} Implementing stateless JWT authentication with \texttt{JwtAuthenticationFilter}, password hashing with BCrypt (strength 12), and role-based route authorizations.
+    \item \textbf{Frontend Engineering:} Building the responsive Single Page Application with React 18, Vite, and Tailwind CSS, creating specialized clinical dashboards for Donors, Hospitals, and Administrators.
+    \item \textbf{Cloud Infrastructure \& CI/CD:} Writing the multi-stage Dockerfile, deploying and configuring the backend container on Render, hosting the frontend on Vercel Edge, and resolving complex CORS and environment variable challenges.
+    \item \textbf{System Verification \& Documentation:} Conducting rigorous end-to-end testing across all user roles on live production URLs and preparing comprehensive technical documentation.
+\end{itemize}
+
+% =========================================================
+% CHAPTER 7: Skills and Learning Outcomes
+% =========================================================
+
+\begingroup
+\titleformat{\chapter}
+{\normalfont\bfseries\raggedright\fontsize{16}{20}\selectfont}
+{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\chapter{Skills and Learning Outcomes}
+\endgroup
+
+\section{Technical Skills}
+
+During the internship period, practical skills were gained in the following domains:
+Full Stack Java Development, Relational Database Management, Salesforce Development, and AWS Cloud Computing.
+The knowledge gained was used for developing the project named \textbf{LifeLink -- Blood Bank \& Donor Management System}.
+
+The major technical skills gained and applied during the internship are summarized in Table~\ref{tab:tech_skills}.
+
+\begin{table}[H]
+\centering
+\caption{Technical Skills and Uses}
+\label{tab:tech_skills}
+\begin{tabular}{|p{1.85in}|p{3.75in}|}
+\hline
+\textbf{Skill} & \textbf{Use} \\ \hline
+
+Core Java and OOP &
+Object-oriented programming, logic and business,
+and modular application development. \\ \hline
+
+Spring Boot &
+Layered architecture in back end,
+controllers, services and RESTful API. \\ \hline
+
+Spring Data JPA / Hibernate &
+Entity mapping, relationships between database,
+persistence and CRUD operations. \\ \hline
+
+Spring Security / JWT &
+Authentication, token validation and role based authorization. \\ \hline
+
+React.js / JavaScript &
+Component-based interfaces, state management, routing,
+forms and API integrations. \\ \hline
+
+MySQL / SQL &
+Designing the relational database, storing data,
+queries and records management. \\ \hline
+
+Postman / Swagger &
+Testing REST APIs, response validation
+and documenting the API. \\ \hline
+
+Salesforce / Apex / SOQL &
+CRM database modelling, developing the application,
+access control and process automation. \\ \hline
+
+Linux / Bash &
+System administration, file management,
+permissions and shell scripting. \\ \hline
+
+AWS Cloud Services &
+Building cloud infrastructure, cloud networking, computing,
+databases, storage and security. \\ \hline
+
+AWS CLI / CloudWatch &
+Managing the cloud resources, automating tasks,
+monitoring and troubleshooting. \\ \hline
+
+Testing and Debugging &
+Functionality verification, error detection and integration of front and back end. \\ \hline
+
+\end{tabular}
+\end{table}
+
+\section{Domain Knowledge}
+
+The development of LifeLink has provided practical knowledge on
+the areas of hostel management, student management, allocation of
+rooms, maintenance tracking and role-based administrative tasks.
+
+The project has improved the knowledge on layered architecture,
+relationship in relational databases, RESTful API communication,
+authentication and authorization.
+
+Salesforce training has provided knowledge on enterprise CRM
+systems, data modeling, security configurations and business
+process automation. The AWS Cloud Practitioner and AWS re/Start
+training has developed knowledge on cloud infrastructure, Linux
+administration, networking, security, database services and
+infrastructure management.
+
+\section{Development Environment}
+
+LifeLink application is developed using a local full stack
+development environment. The technologies and development
+components used are as shown in Table~\ref{tab:dev_env}.
+
+\begin{table}[H]
+\centering
+\caption{Development Environment}
+\label{tab:dev_env}
+\begin{tabular}{|p{1.65in}|p{3.95in}|}
+\hline
+\textbf{Component} & \textbf{Details} \\ \hline
+
+Operating System &
+Windows \\ \hline
+
+Code Editor / IDE &
+Visual Studio Code \\ \hline
+
+Programming Languages &
+Java, JavaScript, SQL \\ \hline
+
+Backend &
+Spring Boot, Spring Web, Spring Data JPA,
+Hibernate \\ \hline
+
+Application Security &
+Spring Security, JWT-based authentication,
+role-based authorization \\ \hline
+
+Frontend &
+React.js, HTML, CSS, JavaScript \\ \hline
+
+Database &
+MySQL \\ \hline
+
+API Architecture &
+RESTful APIs with JSON-based communication \\ \hline
+
+API Testing and Documentation &
+Postman, Swagger UI \\ \hline
+
+Development Environment &
+Local frontend, backend, and database integration \\ \hline
+
+Backend Port &
+8080 \\ \hline
+
+\end{tabular}
+\end{table}
+
+\section{Working Environment}
+
+The offsite training program took place in the PGDERP Lab,
+Vidya Pratishthan's Kamalnayan Bajaj Institute of Engineering
+and Technology (VPKBIET), Baramati.
+
+The training setup allowed for conducting trainer-assisted training
+programmes, practical coding sessions, technical discussions,
+application building, and collaborative learning.
+The following geo-tagged pictures show the training activities
+taking place and the lab environment.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=0.82\textwidth,
+        height=0.34\textheight,
+        keepaspectratio
+    ]{fuel.jpeg}
+    \caption{Participants of the technical training programme at VPKBIET, Baramati
+    (Geo-tagged photograph, 10/06/2026)}
+    \label{fig:env_1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=0.82\textwidth,
+        height=0.34\textheight,
+        keepaspectratio
+    ]{fuel2.jpeg}
+    \caption{Technical Concepts taught by Instructor via 
+    Projector at PGDERP Lab, VPKBIET, Baramati
+    (Geotagged Image, 15/06/2026)}
+    \label{fig:env_2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=0.82\textwidth,
+        height=0.34\textheight,
+        keepaspectratio
+    ]{fuel3.jpeg}
+    \caption{Hands-On programming exercises conducted by 
+    students at PGDERP Lab, VPKBIET, Baramati
+    (Geotagged Image, 30/06/2026)}
+    \label{fig:env_3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=0.82\textwidth,
+        height=0.34\textheight,
+        keepaspectratio
+    ]{fuel4.jpeg}
+    \caption{Technical Training session conducted at
+    PGDERP Lab, VPKBIET, Baramati
+    (Geotagged Image, 22/07/2026)}
+    \label{fig:env_4}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=0.82\textwidth,
+        height=0.34\textheight,
+        keepaspectratio
+    ]{fuel5.jpeg}
+    \caption{Technical discussion and Demonstration at
+    PGDERP Lab, VPKBIET, Baramati
+    (Geotagged Image, 04/08/2026)}
+    \label{fig:env_5}
+\end{figure}
+
+\section{Professional Skills and Learning Outcomes}
+
+The internship has helped to develop the technical
+proficiencies and professional skills needed in the software
+industry.
+
+\begin{itemize}
+ 
+    \item \textbf{Problem Solving:} Developed the ability to think logically
+    and solve technical problems.
+ 
+    \item \textbf{Software Development:} Gained the proficiency in understanding
+    the structured approach to developing applications, architecture,
+    and implementation.
+ 
+    \item \textbf{Testing and Debugging:} Developed the skill to recognize
+    errors, fix integration issues, and test application functionalities.
+ 
+    \item \textbf{Time Management:} Acquired the skills to manage
+    technical work, assignments, and project development tasks.
+ 
+    \item \textbf{Communication and Collaboration:} Enhanced technical
+    communication skills through class discussions, practical exercises,
+    and project presentations.
+ 
+    \item \textbf{Independent Learning:} Acquired the skills to learn from
+    documentation, explore new technologies, and practice technical exercises.
+ 
+    \item \textbf{Enterprise and Cloud:} Acquired the skills to understand
+    enterprise application development, cloud infrastructure, automation,
+    and management of resources.
+
+\end{itemize}
+
+The combination of the training and the project development
+experience have helped me to improve my technical
+proficiency and professional skills.
+
+% =========================================================
+% CHAPTER 8: Results / Analysis / Inferences and Conclusion
+% =========================================================
+
+\begingroup
+\titleformat{\chapter}{\normalfont\bfseries\raggedright\fontsize{16}{20}\selectfont}{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\chapter{Results / Analysis / Inferences and Conclusion}
+\endgroup
+
+\section{Results Achieved During the Internship}
+
+The internship saw the successful completion of the
+200-hours Full Stack Java Development course by FUEL, 66
+hours Salesforce Developer training course offered by
+HSBC and also AWS Cloud Practitioner course online and
+AWS re/Start training.
+
+The technical knowledge gained through the internship was
+used to develop \textbf{LifeLink -- Blood Bank \\& Donor Management System} which is a full stack web application for managing
+student records, hostel details, room allocation,
+maintenance services, and administration activities.
+
+This project involves the use of React.js, Spring Boot and
+MySQL along with RESTful APIs, JWT authentication and role
+based authorization.
+
+\section{Learning Outcomes and Technical Skills Gained}
+
+\begin{itemize}
+	\item Working knowledge of Core Java, OOP, collections, 
+	exceptions and multithreading.
+
+	\item Problem-solving skills by means of data structures 
+	and algorithms.
+
+	\item Database design and SQL, JDBC, JPA and Hibernate.
+
+	\item Backend web application development using Spring Boot, 
+	dependency injection, layered architecture, RESTful APIs.
+
+	\item Frontend web application development using React.js, 
+	components, state management, routing and APIs integration.
+
+	\item Application security by means of Spring Security, 
+	JWT authentication and role-based authorization.
+
+	\item Salesforce database modeling, Lightning Web 
+	Components, Apex, SOQL, triggers and process automation.
+
+	\item AWS cloud infrastructure, Linux administration, 
+	networking, IAM, security and databases.
+
+	\item Cloud resources management, infrastructure 
+	automation and monitoring using AWS CLI and other services.
+
+	\item Application testing, debugging, system 
+	integration and technical documentation.
+\end{itemize}
+
+\section{Challenges, limitations, and lessons learned}
+
+The process of developing LifeLink was faced with some
+challenges in terms of database relations, backend business
+logic, API integration, authentication, authorization, and
+frontend state management. Ensuring consistency of database
+entities, API payloads, and frontend elements is one of the
+aspects of software development.
+
+Those challenges emphasized the significance of such aspects
+of development as modularity, input validation, exception
+handling, database constraints, and debugging.
+
+This project concentrates on the necessary hostel management
+functionality. Large-scale deployment, thorough performance
+testing, security audit, and automation are the directions
+to develop in the future.
+
+\section{Conclusion}
+
+Internship gave me a full range of practical experience
+in Full Stack Java Development, Salesforce Development, and
+AWS Cloud Computing. This experience allowed me to bridge
+the gap between academic and practical software development.
+
+The development of \textbf{LifeLink -- Blood Bank \\& Donor Management System} gave me an opportunity to apply such technologies
+as Java, Spring Boot, React.js, MySQL, RESTful APIs, and
+application security in building the centralized hostel
+management system.
+
+This combination of training and experience increased
+my technical knowledge, problem-solving skills, practical
+experience, and enterprise applications and cloud
+infrastructure knowledge.
+
+\section{Recommendations for Improvement to the Industry, if any}
+
+\begin{itemize}
+    \item Incorporate small-scale exercises in end-to-end 
+    application development at the start of the training process.
+
+    \item Provide more practical training related to database 
+    relations, transactions and API development.
+
+    \item Carry out periodic code reviews and technical evaluations
+    to enhance coding standards.
+
+    \item Incorporate testing exercises for functional, integration
+    and security tests.
+
+    \item Provide practical training on Git and software development
+    processes.
+
+    \item Integrate cloud computing concepts with practical aspects
+    like cloud deployment, monitoring and cost management.
+
+    \item Promote projects that solve industry problems.
+\end{itemize}
+
+\section{Future Scope for Enhancement}
+
+The LifeLink system may be further enhanced by means
+of the following features and changes:
+
+\begin{itemize}
+    \item Hosting the application using AWS services, like Amazon EC2, RDS, and S3.
+
+    \item Online hostel fee collection and generating receipts.
+
+    \item Notifications in the form of email and SMS for room allocations and other
+    notifications.
+
+    \item Development of a mobile app to help students and hostel authority.
+
+    \item Attendance and visitor tracking.
+
+    \item Administrative reporting and occupancy analytics.
+
+    \item Support for multiple institutions and centralized blood bank administration.
+
+    \item Provision of automatic tests, performance tuning, security audits and
+    database backup facilities.
+
+    \item CI/CD pipeline for automated testing and deployment of application.
+\end{itemize}
+
+These improvements are possible future changes and are not
+being presented as implemented features of the current
+LifeLink application.
+
+% =========================================================
+% CHAPTER 09: List of References
+% =========================================================
+
+\begingroup
+\titleformat{\chapter}
+{\normalfont\bfseries\raggedright\fontsize{16}{20}\selectfont}
+{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\chapter{List of References}
+\endgroup
+
+\section{Books and Textbooks}
+
+No textbooks are directly cited in this report.
+
+\section{Research Papers and Journals}
+
+No research papers or journals are directly cited in this report.
+
+\section{Official Documentation and Technical Manuals}
+
+\begin{enumerate}
+
+    \item Oracle, ``Java Documentation.'' Available at:
+    \url{https://docs.oracle.com/en/java/}
+
+    \item Spring, ``Spring Framework Reference Documentation.''
+    Available at:
+    \url{https://docs.spring.io/spring-framework/reference/}
+
+    \item Spring, ``Spring Boot Reference Documentation.''
+    Available at:
+    \url{https://docs.spring.io/spring-boot/reference/}
+
+    \item Spring, ``Spring Data JPA Reference Documentation.''
+    Available at:
+    \url{https://docs.spring.io/spring-data/jpa/reference/}
+
+    \item Spring, ``Spring Security Reference Documentation.''
+    Available at:
+    \url{https://docs.spring.io/spring-security/reference/}
+
+    \item Hibernate, ``Hibernate ORM Documentation.''
+    Available at:
+    \url{https://hibernate.org/orm/documentation/}
+
+    \item MySQL, ``MySQL Reference Manual.''
+    Available at:
+    \url{https://dev.mysql.com/doc/}
+
+    \item Salesforce Developers, ``Apex Developer Guide.''
+    Available at:
+    \url{https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/}
+
+    \item Salesforce Developers, ``Lightning Web Components
+    Developer Guide.'' Available at:
+    \url{https://developer.salesforce.com/docs/platform/lwc/guide/}
+
+    \item Amazon Web Services, ``AWS Documentation.''
+    Available at:
+    \url{https://docs.aws.amazon.com/}
+
+    \item Amazon Web Services, ``AWS Well-Architected Framework.''
+    Available at:
+    \url{https://docs.aws.amazon.com/wellarchitected/latest/framework/}
+
+    \item Amazon Web Services, ``AWS Command Line Interface
+    Documentation.'' Available at:
+    \url{https://docs.aws.amazon.com/cli/}
+
+\end{enumerate}
+
+\section{Websites and Online Learning Resources}
+
+\begin{enumerate}
+
+    \item React, ``Learn React.'' Available at:
+    \url{https://react.dev/learn}
+
+    \item React Router, ``Official Documentation.''
+    Available at:
+    \url{https://reactrouter.com/}
+
+    \item MDN Web Docs, ``Web Development Documentation.''
+    Available at:
+    \url{https://developer.mozilla.org/}
+
+    \item Salesforce, ``Trailhead Learning Platform.''
+    Available at:
+    \url{https://trailhead.salesforce.com/}
+
+    \item Amazon Web Services, ``AWS Skill Builder.''
+    Available at:
+    \url{https://skillbuilder.aws/}
+
+    \item Amazon Web Services, ``AWS re/Start Programme.''
+    Available at:
+    \url{https://aws.amazon.com/training/restart/}
+
+    \item JSON Web Token, ``Introduction to JSON Web Tokens.''
+    Available at:
+    \url{https://jwt.io/introduction}
+
+\end{enumerate}
+
+\section{Software Tools, Frameworks, and API Documentation}
+
+\begin{enumerate}
+
+    \item Microsoft, ``Visual Studio Code Documentation.''
+    Available at:
+    \url{https://code.visualstudio.com/docs}
+
+    \item Postman, ``Postman Learning Center.''
+    Available at:
+    \url{https://learning.postman.com/}
+
+    \item Swagger, ``API Development and Documentation Tools.''
+    Available at:
+    \url{https://swagger.io/docs/}
+
+    \item Git, ``Git Documentation.''
+    Available at:
+    \url{https://git-scm.com/doc}
+
+    \item GitHub, ``GitHub Documentation.''
+    Available at:
+    \url{https://docs.github.com/}
+
+    \item Vite, ``Vite Development Guide.''
+    Available at:
+    \url{https://vite.dev/guide/}
+
+    \item Apache Software Foundation, ``Apache Maven
+    Documentation.'' Available at:
+    \url{https://maven.apache.org/guides/}
+
+    \item npm, ``npm Documentation.''
+    Available at:
+    \url{https://docs.npmjs.com/}
+
+\end{enumerate}
+
+\section{Other Relevant Sources}
+
+\begin{enumerate}
+
+    \item Friends Union for Energising Lives (FUEL),
+    Full Stack Java Development with React.js syllabus
+    and training materials (200 hours).
+
+    \item HSBC, Salesforce Developer Training curriculum,
+    module handouts, and practical learning resources.
+
+    \item AWS Cloud Practitioner coursework and
+    AWS re/Start training materials, laboratory guides,
+    and knowledge assessments.
+
+    \item LifeLink -- Blood Bank \\& Donor Management System,
+    project source code, system design documentation,
+    database schema, and application screenshots.
+
+    \item Overall Guidelines for Internship Report,
+    Industry Institute Interaction Cell (IIIC),
+    VPKBIET, Baramati.
+
+    \item Internship Report Format, Department of
+    Artificial Intelligence and Data Science,
+    VPKBIET, Baramati.
+
+\end{enumerate}
+
+\clearpage
+
+% =========================================================
+% ANNEXURE
+% =========================================================
+
+\appendix
+
+% ---------------------------------------------------------
+% INTERNSHIP COMPLETION CERTIFICATE
+% ---------------------------------------------------------
+
+\begingroup
+\titleformat{\chapter}
+{\normalfont\bfseries\raggedright\fontsize{16}{20}\selectfont}
+{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\chapter{Internship Completion Certificate}
+\endgroup
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,
+    height=0.85\textheight,
+    keepaspectratio]{Shambhuraje_Pramod_Jadhav.pdf}
+\end{figure}
+
+\clearpage
+
+% ---------------------------------------------------------
+% PLAGIARISM REPORT
+% ---------------------------------------------------------
+
+\begingroup
+\titleformat{\chapter}
+{\normalfont\bfseries\raggedright\fontsize{14}{18}\selectfont}
+{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{10pt}
+\chapter{Plagiarism Report}
+\endgroup
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{plagiarism_combined_report.png}
+\end{figure}
+
+% Alternative option with separate images:
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.95\textwidth,height=0.30\textheight,keepaspectratio]{plagiarism_submission_details.png}\\[4pt]
+%     \includegraphics[width=0.95\textwidth,height=0.27\textheight,keepaspectratio]{similarity_report.png}\\[4pt]
+%     \includegraphics[width=0.95\textwidth,height=0.18\textheight,keepaspectratio]{ai_report.png}
+% \end{figure}
+
+\clearpage
+
+% =========================================================
+% END OF DOCUMENT
+% =========================================================
+
+\end{document}
