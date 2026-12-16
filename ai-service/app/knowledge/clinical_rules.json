@@ -1,0 +1,66 @@
+{
+  "rules": [
+    {
+      "id": "RULE_ANEMIA_HEMOGLOBIN_LOW",
+      "canonical_test": "HEMOGLOBIN",
+      "trigger": "LOW",
+      "severity": "MODERATE",
+      "finding_type": "OXYGEN_CARRYING_CAPACITY_DEFICIT",
+      "patient_summary": "Your hemoglobin level is below the laboratory's standard reference interval. Hemoglobin is the protein in red blood cells that transports oxygen throughout your body.",
+      "clinician_summary": "Hemoglobin concentration is reduced relative to reference intervals, indicating anemic state. Correlation with MCV, MCH, and serum ferritin is recommended to evaluate microcytic, normocytic, or macrocytic etiology.",
+      "possible_associations": [
+        "Iron deficiency anemia",
+        "Nutritional deficiencies (Vitamin B12 or Folate)",
+        "Chronic inflammation or renal insufficiency",
+        "Recent physiological blood loss"
+      ],
+      "sources": ["SRC_NIH_ANEMIA_2024", "SRC_MAYO_HGB_2023"]
+    },
+    {
+      "id": "RULE_THROMBOCYTOPENIA_LOW",
+      "canonical_test": "PLATELET_COUNT",
+      "trigger": "LOW",
+      "severity": "MODERATE",
+      "finding_type": "HEMOSTATIC_PLATELET_REDUCTION",
+      "patient_summary": "Your platelet count is below the expected reference interval. Platelets are cell fragments that assist in natural blood clotting.",
+      "clinician_summary": "Thrombocytopenia detected. Assess for drug-induced etiology, immune-mediated destruction, hypersplenism, or bone marrow suppression.",
+      "possible_associations": [
+        "Viral infections or post-viral reaction",
+        "Medication-induced thrombocytopenia",
+        "Immune thrombocytopenic purpura (ITP)",
+        "Splenic sequestration"
+      ],
+      "sources": ["SRC_ASH_THROMBO_2023", "SRC_MEDLINE_PLT_2024"]
+    },
+    {
+      "id": "RULE_LEUKOCYTOSIS_HIGH",
+      "canonical_test": "WBC_COUNT",
+      "trigger": "HIGH",
+      "severity": "MODERATE",
+      "finding_type": "IMMUNE_INFLAMMATORY_ELEVATION",
+      "patient_summary": "Your total white blood cell count is higher than the standard laboratory reference range. White blood cells are primary components of your immune defense system.",
+      "clinician_summary": "Leukocytosis identified. Suggests active immune response, acute bacterial infection, systemic inflammatory state, or physiological stress response.",
+      "possible_associations": [
+        "Acute bacterial or systemic infection",
+        "Active inflammatory response or tissue trauma",
+        "Physical stress or corticosteroid medication response"
+      ],
+      "sources": ["SRC_CDC_WBC_2023", "SRC_MAYO_LEUKO_2024"]
+    },
+    {
+      "id": "RULE_HYPERGLYCEMIA_HIGH",
+      "canonical_test": "GLUCOSE_FASTING",
+      "trigger": "HIGH",
+      "severity": "MODERATE",
+      "finding_type": "METABOLIC_GLUCOSE_ELEVATION",
+      "patient_summary": "Your fasting blood sugar reading is elevated above the standard reference range.",
+      "clinician_summary": "Fasting hyperglycemia observed. Recommend confirmatory testing with Glycated Hemoglobin (HbA1c) to differentiate transient postprandial/stress elevation from impaired fasting glucose.",
+      "possible_associations": [
+        "Impaired fasting glucose or insulin resistance",
+        "Early diabetes mellitus spectrum",
+        "Acute physiological or endocrine stress"
+      ],
+      "sources": ["SRC_ADA_DIABETES_2024", "SRC_AACE_GLUCOSE_2023"]
+    }
+  ]
+}

@@ -88,6 +88,32 @@ export const Navbar = () => {
 
         {/* Dynamic Navigation Links */}
         <nav style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+          {isAuthenticated && (
+            <Link 
+              to="/labinsight/dashboard" 
+              style={{ 
+                fontWeight: 600, 
+                display: 'inline-flex', 
+                alignItems: 'center', 
+                gap: '0.35rem',
+                color: location.pathname.startsWith('/labinsight') ? 'var(--primary-600)' : 'var(--text-muted)' 
+              }}
+            >
+              <span style={{ 
+                background: 'linear-gradient(135deg, #e02424, #9b1c1c)', 
+                color: '#ffffff', 
+                padding: '0.15rem 0.35rem', 
+                borderRadius: '4px', 
+                fontSize: '0.65rem', 
+                fontWeight: 800,
+                letterSpacing: '0.04em'
+              }}>
+                AI
+              </span>
+              LabInsight
+            </Link>
+          )}
+
           {role === 'ADMIN' && (
             <>
               <Link to="/admin/dashboard" style={{ fontWeight: 600, color: isActive('/admin/dashboard') ? 'var(--primary-600)' : 'var(--text-muted)' }}>
@@ -107,6 +133,9 @@ export const Navbar = () => {
               </Link>
               <Link to="/admin/reports" style={{ fontWeight: 600, color: isActive('/admin/reports') ? 'var(--primary-600)' : 'var(--text-muted)' }}>
                 Reports
+              </Link>
+              <Link to="/labinsight/reviews" style={{ fontWeight: 600, color: isActive('/labinsight/reviews') ? 'var(--primary-600)' : 'var(--text-muted)' }}>
+                Review Queue
               </Link>
             </>
           )}

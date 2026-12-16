@@ -83,7 +83,6 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/api/v1/health",
                                 "/api/v1/inventory/public-summary",
-                                "/actuator/**",
                                 "/api/v1/auth/**",
                                 "/v3/api-docs/**",
                                 "/swagger-ui/**",
@@ -93,6 +92,10 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/v1/donors/**").hasAnyRole("DONOR", "ADMIN")
                         .requestMatchers("/api/v1/hospitals/**").hasAnyRole("HOSPITAL", "ADMIN")
+                        // LabInsight AI Decision-Support Endpoints
+                        .requestMatchers("/api/v1/lab-reports/**").authenticated()
+                        .requestMatchers("/api/v1/lab-analyses/**").authenticated()
+                        .requestMatchers("/api/v1/patients/**").authenticated()
                         // Default
                         .anyRequest().authenticated()
                 )

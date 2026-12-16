@@ -1,0 +1,120 @@
+{
+  "conversions": [
+    {
+      "from_unit": "g/L",
+      "to_unit": "g/dL",
+      "factor": 0.1,
+      "reversible": true
+    },
+    {
+      "from_unit": "g/dL",
+      "to_unit": "g/L",
+      "factor": 10.0,
+      "reversible": true
+    },
+    {
+      "from_unit": "mmol/L",
+      "to_unit": "g/dL",
+      "analyte": "HEMOGLOBIN",
+      "factor": 1.6114,
+      "reversible": true
+    },
+    {
+      "from_unit": "g/dL",
+      "to_unit": "mmol/L",
+      "analyte": "HEMOGLOBIN",
+      "factor": 0.6206,
+      "reversible": true
+    },
+    {
+      "from_unit": "mmol/L",
+      "to_unit": "mg/dL",
+      "analyte": "GLUCOSE_FASTING",
+      "factor": 18.0182,
+      "reversible": true
+    },
+    {
+      "from_unit": "mg/dL",
+      "to_unit": "mmol/L",
+      "analyte": "GLUCOSE_FASTING",
+      "factor": 0.0555,
+      "reversible": true
+    },
+    {
+      "from_unit": "mmol/L",
+      "to_unit": "mg/dL",
+      "analyte": "TOTAL_CHOLESTEROL",
+      "factor": 38.67,
+      "reversible": true
+    },
+    {
+      "from_unit": "mg/dL",
+      "to_unit": "mmol/L",
+      "analyte": "TOTAL_CHOLESTEROL",
+      "factor": 0.02586,
+      "reversible": true
+    },
+    {
+      "from_unit": "umol/L",
+      "to_unit": "mg/dL",
+      "analyte": "CREATININE_SERUM",
+      "factor": 0.01131,
+      "reversible": true
+    },
+    {
+      "from_unit": "mg/dL",
+      "to_unit": "umol/L",
+      "analyte": "CREATININE_SERUM",
+      "factor": 88.42,
+      "reversible": true
+    },
+    {
+      "from_unit": "cells/mcL",
+      "to_unit": "10^3/uL",
+      "factor": 0.001,
+      "reversible": true
+    },
+    {
+      "from_unit": "/mcL",
+      "to_unit": "10^3/uL",
+      "factor": 0.001,
+      "reversible": true
+    },
+    {
+      "from_unit": "K/uL",
+      "to_unit": "10^3/uL",
+      "factor": 1.0,
+      "reversible": true
+    },
+    {
+      "from_unit": "10^9/L",
+      "to_unit": "10^3/uL",
+      "factor": 1.0,
+      "reversible": true
+    },
+    {
+      "from_unit": "M/uL",
+      "to_unit": "10^6/uL",
+      "factor": 1.0,
+      "reversible": true
+    },
+    {
+      "from_unit": "10^12/L",
+      "to_unit": "10^6/uL",
+      "factor": 1.0,
+      "reversible": true
+    },
+    {
+      "from_unit": "ratio",
+      "to_unit": "%",
+      "factor": 100.0,
+      "reversible": true
+    },
+    {
+      "from_unit": "L/L",
+      "to_unit": "%",
+      "factor": 100.0,
+      "reversible": true
+    }
+  ]
+}

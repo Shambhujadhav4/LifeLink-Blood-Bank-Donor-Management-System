@@ -1,0 +1,60 @@
+{
+  "sources": [
+    {
+      "source_id": "SRC_NIH_ANEMIA_2024",
+      "title": "Clinical Practice Guidelines for Evaluation and Management of Anemia",
+      "publisher": "National Institutes of Health (NIH / NHLBI)",
+      "url_or_doi": "https://www.nhlbi.nih.gov/health/anemia",
+      "version_or_year": "2024"
+    },
+    {
+      "source_id": "SRC_MAYO_HGB_2023",
+      "title": "Hemoglobin Test Reference Intervals & Pathophysiology",
+      "publisher": "Mayo Clinic Laboratories",
+      "url_or_doi": "https://www.mayocliniclabs.com",
+      "version_or_year": "2023"
+    },
+    {
+      "source_id": "SRC_ASH_THROMBO_2023",
+      "title": "Clinical Guidelines on the Evaluation of Immune Thrombocytopenia",
+      "publisher": "American Society of Hematology (ASH)",
+      "url_or_doi": "https://www.hematology.org/guidelines",
+      "version_or_year": "2023"
+    },
+    {
+      "source_id": "SRC_MEDLINE_PLT_2024",
+      "title": "Platelet Count and Coagulation Overview",
+      "publisher": "MedlinePlus, National Library of Medicine",
+      "url_or_doi": "https://medlineplus.gov/lab-tests/platelet-tests/",
+      "version_or_year": "2024"
+    },
+    {
+      "source_id": "SRC_CDC_WBC_2023",
+      "title": "Complete Blood Count and Infection Biomarkers",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "url_or_doi": "https://www.cdc.gov",
+      "version_or_year": "2023"
+    },
+    {
+      "source_id": "SRC_MAYO_LEUKO_2024",
+      "title": "Leukocytosis Etiology and Diagnostic Approach",
+      "publisher": "Mayo Clinic Laboratories",
+      "url_or_doi": "https://www.mayocliniclabs.com",
+      "version_or_year": "2024"
+    },
+    {
+      "source_id": "SRC_ADA_DIABETES_2024",
+      "title": "Standards of Care in Diabetes: Diagnostic Criteria",
+      "publisher": "American Diabetes Association (ADA)",
+      "url_or_doi": "https://diabetesjournals.org/care",
+      "version_or_year": "2024"
+    },
+    {
+      "source_id": "SRC_AACE_GLUCOSE_2023",
+      "title": "Consensus Statement on Comprehensive Type 2 Diabetes Management",
+      "publisher": "American Association of Clinical Endocrinology (AACE)",
+      "url_or_doi": "https://pro.aace.com",
+      "version_or_year": "2023"
+    }
+  ]
+}

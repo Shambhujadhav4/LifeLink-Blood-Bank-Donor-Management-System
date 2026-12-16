@@ -55,9 +55,19 @@ pnpm-debug.log*
 
 # Database & Local Containers
 pgdata/
+data/
 *.log
 docker-volumes/
+
+# Python / AI Service Artifacts
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+ai-service/.pytest_cache/
 
 # Logs
 logs/
 *.log
+
+# Large Presentations
+*.pptx

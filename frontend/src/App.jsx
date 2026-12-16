@@ -30,6 +30,14 @@ import { HospitalDashboard } from './pages/hospital/HospitalDashboard';
 import { HospitalInventoryPage } from './pages/hospital/HospitalInventoryPage';
 import { HospitalRequestsPage } from './pages/hospital/HospitalRequestsPage';
 
+// LabInsight AI Pages (Stage 14 / LabInsight AI)
+import { LabInsightDashboard } from './pages/labinsight/LabInsightDashboard';
+import { LabReportUploadPage } from './pages/labinsight/LabReportUploadPage';
+import { ExtractedResultsVerifyPage } from './pages/labinsight/ExtractedResultsVerifyPage';
+import { CrossLabComparisonPage } from './pages/labinsight/CrossLabComparisonPage';
+import { LabAnalysisDetailPage } from './pages/labinsight/LabAnalysisDetailPage';
+import { DoctorReviewQueuePage } from './pages/labinsight/DoctorReviewQueuePage';
+
 export default function App() {
   return (
     <AuthProvider>
@@ -65,6 +73,18 @@ export default function App() {
               <Route path="/hospital/dashboard" element={<HospitalDashboard />} />
               <Route path="/hospital/inventory" element={<HospitalInventoryPage />} />
               <Route path="/hospital/requests" element={<HospitalRequestsPage />} />
+            </Route>
+
+            {/* LabInsight AI Decision-Support Routes */}
+            <Route element={<ProtectedRoute allowedRoles={['ADMIN', 'DONOR', 'PATIENT', 'DOCTOR', 'HOSPITAL']} />}>
+              <Route path="/labinsight/dashboard" element={<LabInsightDashboard />} />
+              <Route path="/labinsight/upload" element={<LabReportUploadPage />} />
+              <Route path="/labinsight/reports/:id/verify" element={<ExtractedResultsVerifyPage />} />
+              <Route path="/labinsight/compare" element={<CrossLabComparisonPage />} />
+              <Route path="/labinsight/comparisons/:id" element={<CrossLabComparisonPage />} />
+              <Route path="/labinsight/reports/:id/analysis" element={<LabAnalysisDetailPage />} />
+              <Route path="/labinsight/analyses/:id" element={<LabAnalysisDetailPage />} />
+              <Route path="/labinsight/reviews" element={<DoctorReviewQueuePage />} />
             </Route>
 
             {/* 404 Not Found */}

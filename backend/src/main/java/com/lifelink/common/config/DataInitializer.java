@@ -109,20 +109,20 @@ public class DataInitializer implements CommandLineRunner {
         DonorProfile johnDonor = seedDonor(
                 "donor@lifelink.org", "Donor@12345", "John", "Doe",
                 LocalDate.of(1995, 5, 15), "MALE", "O", "POSITIVE", "+1-555-0199",
-                "124 Main St", "Springfield", "IL", "62701", 3, LocalDate.now().minusDays(70), "ELIGIBLE", null, null
+                "124 Main St", "Springfield", "IL", "62701", 3, LocalDate.now().minusDays(70), "ELIGIBLE", null
         );
 
         DonorProfile sarahDonor = seedDonor(
                 "sarah.j@example.com", "Donor@12345", "Sarah", "Jenkins",
                 LocalDate.of(1998, 8, 22), "FEMALE", "A", "POSITIVE", "+1-555-0244",
-                "452 Michigan Ave", "Chicago", "IL", "60601", 5, LocalDate.now().minusDays(90), "ELIGIBLE", null, null
+                "452 Michigan Ave", "Chicago", "IL", "60601", 5, LocalDate.now().minusDays(90), "ELIGIBLE", null
         );
 
         DonorProfile davidDonor = seedDonor(
                 "david.k@example.com", "Donor@12345", "David", "Kim",
                 LocalDate.of(1990, 11, 3), "MALE", "B", "NEGATIVE", "+1-555-0377",
                 "789 Oak Ln", "Naperville", "IL", "60540", 1, LocalDate.now().minusDays(20), "TEMPORARILY_DEFERRED",
-                "Recent dental surgery recovery", LocalDate.now().plusDays(20)
+                LocalDate.now().plusDays(20)
         );
 
         // 4. Seed Partner Hospital Facilities
@@ -197,7 +197,7 @@ public class DataInitializer implements CommandLineRunner {
             LocalDate dob, String gender, String bloodGroup, String rhFactor, String phone,
             String address, String city, String state, String zip,
             int totalDonations, LocalDate lastDonation, String eligibilityStatus,
-            String deferralReason, LocalDate deferralEnd) {
+            LocalDate deferralEnd) {
 
         User user = userRepository.findByEmail(email).orElseGet(() -> {
             User u = new User(email, passwordEncoder.encode(password), Role.DONOR);

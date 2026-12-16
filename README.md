@@ -5,6 +5,8 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16_Alpine-blue.svg)
 ![React](https://img.shields.io/badge/React-18.3-cyan.svg)
 ![Vite](https://img.shields.io/badge/Vite-6.0-purple.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688.svg)
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB.svg)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)
 
 LifeLink is a production-grade, layered monolithic Blood Bank & Donor Management System designed for hospital networks and regional blood transfusion centers. The platform orchestrates the complete donor lifecycle, vital signs screening, phlebotomy tracking, multi-component inventory governance, and hospital supply requisitions with **pessimistic concurrency reservation** and zero double-allocation guarantees.
@@ -23,14 +25,18 @@ graph TD
     LockEngine["Pessimistic Concurrency Engine (SELECT FOR UPDATE)"]
     Postgres[("PostgreSQL 16 Relational Database")]
     Scheduler["Spring Schedulers (Daily Expiry & Stock Audits)"]
+    AIService["Python FastAPI AI Service (Port 8001 / LabInsight AI)"]
+    PrivateStorage["Private File Storage (/data/lab-reports)"]
 
     Client -->|HTTP / SPA| Nginx
-    Nginx -->|Reverse Proxy /api/v1| Gateway
+    Nginx -->|Reverse Proxy /api/| Gateway
     Gateway --> Controllers
     Controllers --> Services
     Services --> LockEngine
     LockEngine --> Postgres
     Services --> Postgres
+    Services -->|Multipart Stream / Internal API Key| AIService
+    Services -->|UUID Storage + SHA-256 Checksum| PrivateStorage
     Scheduler -->|Background Cron| Services
 ```
 
@@ -62,6 +68,14 @@ graph TD
    - **Nightly Expiry Sweep (01:00 AM):** Auto-transitions units exceeding shelf-life to `EXPIRED` status and alerts administrators.
    - **Morning Threshold Audit (06:00 AM):** Compares available units against configurable `StockThreshold` minimums and issues warnings.
    - In-app notification center with real-time polling unread badge.
+
+5. **LifeLink LabInsight AI — Laboratory Report Intelligence & Decision Support:**
+   - **Document Extraction (PyMuPDF / OCR):** Ingests digital PDFs and scanned blood reports (PNG/JPEG), extracting analyte names, measured values, units, and laboratory reference ranges.
+   - **LOINC Standardization & UCUM Unit Normalization:** Resolves varied laboratory naming conventions to canonical clinical identifiers and converts compatible measurement units (e.g., $1\text{ mmol/L} = 18.0182\text{ mg/dL}$ glucose; $1\text{ g/dL} = 10\text{ g/L}$ hemoglobin).
+   - **Deterministic Reference Range Engine:** Flags values (`LOW`, `NORMAL`, `HIGH`, `CRITICAL_REVIEW_REQUIRED`) using originating laboratory bounds and clinical panic thresholds.
+   - **Longitudinal Cross-Laboratory Delta Engine:** Aligns multi-center reports from the same patient across dates, calculating absolute changes ($\Delta$) and percentage changes ($\%\Delta$) with automated warnings for methodological differences.
+   - **Rule-Based Clinical Decision Support with Curated Citations:** Non-diagnostic, plain-language patient summaries alongside clinician diagnostic briefs citing approved medical sources (NIH/NHLBI, MedlinePlus, Mayo Clinic Laboratories, American Society of Hematology, American Diabetes Association).
+   - **Human-in-the-Loop & Doctor Sign-Off:** Interactive split-screen document verification and formal clinician review workflow with digital sign-off and license recording.
 
 ---
 
@@ -95,12 +109,21 @@ docker compose up -d postgres
 ### Step 2: Start Spring Boot Backend
 ```bash
 cd backend
+# Set DB_USER=lifelink_user DB_PASSWORD=lifelink_pass (matching docker-compose defaults)
 ./gradlew.bat bootRun    # Windows
 ./gradlew bootRun        # Linux/macOS
 ```
 *Backend runs on `http://localhost:8080`. Flyway automatically applies migrations, and synthetic seed data initializes on first launch.*
 
-### Step 3: Start React Frontend
+### Step 3: Start Python AI & LabInsight Service
+```bash
+cd ai-service
+pip install -r requirements.txt
+uvicorn app.main:app --port 8001
+```
+*AI service runs on `http://localhost:8001` providing OCR, LOINC standardizer, unit converter, and RAG interpretation.*
+
+### Step 4: Start React Frontend
 ```bash
 cd frontend
 npm install
@@ -112,24 +135,33 @@ npm run dev
 
 ## One-Command Production Run (Docker Compose)
 
-To run the complete 3-tier containerized stack (PostgreSQL + Spring Boot + Nginx React):
+To run the complete 4-tier containerized stack (PostgreSQL + Spring Boot + Python AI Service + Nginx React):
 ```bash
 docker compose up --build
 ```
 - **Web Application:** `http://localhost:3000`
 - **Backend API:** `http://localhost:8080`
+- **AI Service (Health / Docs):** `http://localhost:8001/health`
 - **Swagger / OpenAPI Documentation:** `http://localhost:8080/swagger-ui.html`
 
 ---
 
 ## Test Execution & Verification
 
-### Run Concurrency & Unit Test Suite
+### Run Spring Boot Backend Test Suite
 ```bash
 cd backend
-./gradlew.bat test
+./gradlew.bat test       # Windows
+./gradlew test           # Linux/macOS
 ```
-*Runs all tests, including the 10-thread pessimistic locking race condition test in `PessimisticLockingConcurrencyTest.java`.*
+*Runs all 22 tests, including pessimistic locking concurrency tests, storage security, duplicate detection, and LabInsight services.*
+
+### Run Python AI Service Unit & Scenario Tests
+```bash
+cd ai-service
+pytest tests/
+```
+*Runs all 15 unit and scenario test cases for LOINC mapping, unit conversion, reference range evaluation, and cross-lab comparisons.*
 
 ### Verify Frontend Production Build
 ```bash
@@ -141,9 +173,10 @@ npm run build
 
 ## Project Documentation Index
 
-- [Implementation Plan (Stage 0)](file:///c:/Users/abhij/OneDrive/Documents/LifeLink/STAGE_0_IMPLEMENTATION_PLAN.md)
-- [IEEE 830 Software Requirements Specification (SRS)](file:///c:/Users/abhij/OneDrive/Documents/LifeLink/docs/SRS_DOCUMENT.md)
-- [Database Schema Design & ER Diagram](file:///c:/Users/abhij/OneDrive/Documents/LifeLink/docs/DATABASE_DESIGN.md)
-- [REST API Specification](file:///c:/Users/abhij/OneDrive/Documents/LifeLink/docs/API_SPECIFICATION.md)
-- [Academic Syllabus to Codebase Mapping](file:///c:/Users/abhij/OneDrive/Documents/LifeLink/docs/SYLLABUS_MAPPING.md)
-- [Viva & Technical Interview Q&A Cheatsheet](file:///c:/Users/abhij/OneDrive/Documents/LifeLink/docs/VIVA_CHEATSHEET.md)
+- [Implementation Plan (Stage 0)](./STAGE_0_IMPLEMENTATION_PLAN.md)
+- [LabInsight AI Implementation Plan](./STAGE_LABINSIGHT_IMPLEMENTATION_PLAN.md)
+- [IEEE 830 Software Requirements Specification (SRS)](./docs/SRS_DOCUMENT.md)
+- [Database Schema Design & ER Diagram](./docs/DATABASE_DESIGN.md)
+- [REST API Specification](./docs/API_SPECIFICATION.md)
+- [Academic Syllabus to Codebase Mapping](./docs/SYLLABUS_MAPPING.md)
+- [Viva & Technical Interview Q&A Cheatsheet](./docs/VIVA_CHEATSHEET.md)

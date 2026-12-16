@@ -1,0 +1,100 @@
+{
+  "tests": [
+    {
+      "code": "HEMOGLOBIN",
+      "display_name": "Hemoglobin",
+      "loinc": "718-7",
+      "specimen": "Whole Blood",
+      "category": "Hematology",
+      "aliases": ["hb", "hgb", "haemoglobin", "hemoglobin", "hemoglobin whole blood", "total hemoglobin"],
+      "canonical_unit": "g/dL",
+      "supported_units": ["g/dL", "g/L", "mmol/L"],
+      "critical_low": 7.0,
+      "critical_high": 20.0
+    },
+    {
+      "code": "PLATELET_COUNT",
+      "display_name": "Platelet Count",
+      "loinc": "777-3",
+      "specimen": "Whole Blood",
+      "category": "Hematology",
+      "aliases": ["plt", "platelets", "platelet count", "thrombocyte count", "total platelets"],
+      "canonical_unit": "10^3/uL",
+      "supported_units": ["10^3/uL", "cells/mcL", "/mcL", "K/uL", "10^9/L"],
+      "critical_low": 20.0,
+      "critical_high": 1000.0
+    },
+    {
+      "code": "WBC_COUNT",
+      "display_name": "White Blood Cell Count",
+      "loinc": "6690-2",
+      "specimen": "Whole Blood",
+      "category": "Hematology",
+      "aliases": ["wbc", "total leukocyte count", "tlc", "white blood cells", "white count"],
+      "canonical_unit": "10^3/uL",
+      "supported_units": ["10^3/uL", "cells/mcL", "/mcL", "K/uL", "10^9/L"],
+      "critical_low": 2.0,
+      "critical_high": 30.0
+    },
+    {
+      "code": "RBC_COUNT",
+      "display_name": "Red Blood Cell Count",
+      "loinc": "789-8",
+      "specimen": "Whole Blood",
+      "category": "Hematology",
+      "aliases": ["rbc", "total rbc count", "red blood corpuscles", "erythrocyte count"],
+      "canonical_unit": "10^6/uL",
+      "supported_units": ["10^6/uL", "M/uL", "10^12/L"],
+      "critical_low": 2.5,
+      "critical_high": 7.5
+    },
+    {
+      "code": "HEMATOCRIT",
+      "display_name": "Hematocrit",
+      "loinc": "4544-3",
+      "specimen": "Whole Blood",
+      "category": "Hematology",
+      "aliases": ["hct", "hematocrit", "packed cell volume", "pcv"],
+      "canonical_unit": "%",
+      "supported_units": ["%", "L/L", "ratio"],
+      "critical_low": 20.0,
+      "critical_high": 60.0
+    },
+    {
+      "code": "GLUCOSE_FASTING",
+      "display_name": "Fasting Plasma Glucose",
+      "loinc": "1558-6",
+      "specimen": "Plasma/Serum",
+      "category": "Biochemistry",
+      "aliases": ["fbs", "fasting blood sugar", "glucose fasting", "plasma glucose fasting"],
+      "canonical_unit": "mg/dL",
+      "supported_units": ["mg/dL", "mmol/L"],
+      "critical_low": 50.0,
+      "critical_high": 400.0
+    },
+    {
+      "code": "CREATININE_SERUM",
+      "display_name": "Serum Creatinine",
+      "loinc": "2160-0",
+      "specimen": "Serum",
+      "category": "Renal",
+      "aliases": ["creatinine", "serum creatinine", "creat", "s. creatinine"],
+      "canonical_unit": "mg/dL",
+      "supported_units": ["mg/dL", "umol/L"],
+      "critical_low": 0.3,
+      "critical_high": 6.0
+    },
+    {
+      "code": "TOTAL_CHOLESTEROL",
+      "display_name": "Total Cholesterol",
+      "loinc": "2093-3",
+      "specimen": "Serum",
+      "category": "Lipids",
+      "aliases": ["cholesterol", "total cholesterol", "cholesterol total", "serum cholesterol"],
+      "canonical_unit": "mg/dL",
+      "supported_units": ["mg/dL", "mmol/L"],
+      "critical_low": 80.0,
+      "critical_high": 400.0
+    }
+  ]
+}

@@ -30,14 +30,35 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      ai-service:
+        condition: service_started
     environment:
       SPRING_PROFILES_ACTIVE: dev
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-lifelink_db}
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-lifelink_user}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-lifelink_pass}
       APP_JWT_SECRET: ${JWT_SECRET:-404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+      APP_AI_SERVICE_URL: http://ai-service:8001
+      APP_AI_SERVICE_API_KEY: ${AI_SERVICE_API_KEY:-lifelink-internal-ai-service-key-secure}
+    volumes:
+      - labdata:/data/lab-reports
     ports:
       - "${BACKEND_PORT:-8080}:8080"
+    networks:
+      - lifelink-net
+
+  # AI & Lab Report Intelligence Service (LabInsight AI)
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: lifelink-ai-service
+    restart: unless-stopped
+    environment:
+      - PORT=8001
+      - AI_SERVICE_API_KEY=${AI_SERVICE_API_KEY:-lifelink-internal-ai-service-key-secure}
+    ports:
+      - "${AI_SERVICE_PORT:-8001}:8001"
     networks:
       - lifelink-net
 
@@ -57,6 +78,8 @@ services:
 
 volumes:
   pgdata:
+    driver: local
+  labdata:
     driver: local
 
 networks:
